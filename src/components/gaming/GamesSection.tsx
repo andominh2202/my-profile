@@ -7,8 +7,24 @@ interface GamesSectionProps {
   quality: QualityLevel;
 }
 
+function getGameTheme(title: string): string {
+  const t = title.toLowerCase();
+  if (t.includes('valorant')) return 'valorant';
+  if (t.includes('league')) return 'lol';
+  if (t.includes('teamfight') || t.includes('tft')) return 'tft';
+  if (t.includes('minecraft')) return 'minecraft';
+  return 'default';
+}
+
 function GameCard({ game, index, quality }: { game: GameItem; index: number; quality: QualityLevel }) {
   const [imgFailed, setImgFailed] = useState(false);
+  const themeSlug = getGameTheme(game.title);
+  const monogram = game.title
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w.charAt(0).toUpperCase())
+    .join('') || '?';
 
   const onTilt = (ev: React.PointerEvent<HTMLElement>) => {
     if (quality === 'low') return;
@@ -26,6 +42,7 @@ function GameCard({ game, index, quality }: { game: GameItem; index: number; qua
   return (
     <article
       className={`game-card${index === 0 ? ' game-card--featured' : ''}`}
+      data-game={themeSlug}
       onPointerMove={onTilt}
       onPointerLeave={resetTilt}
     >
@@ -34,9 +51,9 @@ function GameCard({ game, index, quality }: { game: GameItem; index: number; qua
         {game.image && !imgFailed ? (
           <img src={game.image} alt={game.title} loading="lazy" onError={() => setImgFailed(true)} />
         ) : (
-          <span className="game-card__monogram" aria-hidden="true">
-            {game.title.trim().charAt(0).toUpperCase() || '?'}
-          </span>
+          <div className="game-card__art" aria-hidden="true">
+            <span className="game-card__monogram">{monogram}</span>
+          </div>
         )}
       </div>
       <div className="game-card__body">

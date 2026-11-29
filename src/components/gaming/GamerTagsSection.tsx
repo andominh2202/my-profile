@@ -1,4 +1,4 @@
-import { Gamepad2, Pickaxe, Swords } from 'lucide-react';
+import { Check, Copy, Gamepad2, Pickaxe, Swords } from 'lucide-react';
 import type { GamerTagItem } from '../../types/profile';
 
 interface GamerTagsSectionProps {
@@ -41,7 +41,8 @@ export function GamerTagsSection({ tags, copiedKey, onCopy }: GamerTagsSectionPr
               <span className="tag-card__label">{tag.label}</span>
               <span className="tag-card__value">{tag.value}</span>
               <span className="tag-card__hint" aria-hidden="true">
-                {isCopied ? 'Đã copy ✓' : 'Bấm để copy'}
+                {isCopied ? <Check size={13} /> : <Copy size={13} />}
+                <span>{isCopied ? 'Đã copy' : 'Sao chép'}</span>
               </span>
             </button>
           );

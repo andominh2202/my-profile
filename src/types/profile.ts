@@ -28,6 +28,7 @@ export interface GameItem {
 
 export interface ProjectItem {
   title: string;
+  category?: string;
   description: string;
   tech: string[];
   image?: string;

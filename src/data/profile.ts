@@ -45,14 +45,34 @@ export const PROFILE: ProfileData = {
   ],
 
   projects: [
-    // Ví dụ (bỏ comment để hiển thị mục Dự án):
-    // {
-    //   title: 'My Profile',
-    //   description: 'Trang hồ sơ cá nhân tương tác dùng React, TypeScript, Vite và Three.js Aurora.',
-    //   tech: ['React', 'TypeScript', 'Three.js', 'GSAP'],
-    //   image: '',
-    //   repoUrl: 'https://github.com/andominh2202/my-profile',
-    //   demoUrl: 'https://andominh2202.github.io/my-profile/'
-    // }
+    {
+      title: 'WebScheduleAI',
+      category: 'Web App · AI/OCR',
+      description:
+        'Web quản lý và sắp xếp thời khóa biểu thông minh, hỗ trợ import Excel, Google Sheets và trích xuất ảnh lịch học bằng OCR/AI có xem trước trước khi lưu.',
+      tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Vercel'],
+      repoUrl: 'https://github.com/andominh2202/WebScheduleAI'
+    },
+    {
+      title: 'Minecraft Server Manager',
+      category: 'Web Panel · Agent',
+      description:
+        'Hệ thống Web Panel và Agent hoạt động độc lập để quản lý server Minecraft Paper/Purpur, theo dõi CPU/RAM/TPS thời gian thực, console, plugin và backup.',
+      tech: ['TypeScript', 'React', 'Node.js', 'Paper/Purpur']
+    },
+    {
+      title: 'NovaInteractions',
+      category: 'Minecraft Plugin',
+      description:
+        'Plugin Java tùy chỉnh cho server Minecraft bổ sung hoạt ảnh tương tác người chơi, tích hợp blueprint ModelEngine và hiệu ứng hạt tối ưu hiệu năng.',
+      tech: ['Java 21', 'Paper API', 'Maven/Gradle', 'ModelEngine']
+    },
+    {
+      title: 'WebTT — Quản lý Trung tâm Gia sư',
+      category: 'Web App · Firestore',
+      description:
+        'Ứng dụng web quản lý học viên, lớp học và lịch dạy cho trung tâm gia sư, xử lý mượt dữ liệu quy mô hàng nghìn bản ghi trên Firestore.',
+      tech: ['React', 'Vite', 'Firebase Firestore', 'Node.js']
+    }
   ]
 };

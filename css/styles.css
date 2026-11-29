@@ -3013,3 +3013,31 @@ button {
 .preloader__skip { margin-top: 8px; min-height: 34px; font-size: 0.75rem; }
 .error-boundary { padding-block: 64px; text-align: center; }
 .error-boundary__desc { margin-top: 12px; color: var(--text-secondary); }
+
+/* ---------- Step 2 UI Upgrades: Projects 2x2 Grid & Game Artwork Covers ---------- */
+.project-card { grid-column: span 6; }
+.project-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.project-card__category { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--accent-text); padding: 3px 9px; border-radius: var(--radius-full); background: var(--accent-soft); border: 1px solid var(--accent-border); white-space: nowrap; }
+.project-card__desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.project-card__footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; }
+.project-card__status { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
+.project-card:hover { box-shadow: var(--shadow-md), 0 0 0 1px var(--border-strong); }
+
+.game-card__art { position: relative; z-index: 1; width: 100%; height: 100%; display: grid; place-items: center; }
+.game-card[data-game="valorant"] .game-card__cover { background: radial-gradient(circle at 80% 20%, rgba(251, 113, 133, 0.34), transparent 58%), linear-gradient(135deg, #091326 0%, #1E293B 55%, #0369A1 100%); }
+.game-card[data-game="lol"] .game-card__cover { background: radial-gradient(circle at 75% 25%, rgba(167, 139, 250, 0.38), transparent 60%), linear-gradient(135deg, #0B1226 0%, #312E81 60%, #0E7490 100%); }
+.game-card[data-game="tft"] .game-card__cover { background: radial-gradient(circle at 75% 25%, rgba(0, 229, 255, 0.36), transparent 60%), linear-gradient(135deg, #07192E 0%, #0E7490 60%, #4338CA 100%); }
+.game-card[data-game="minecraft"] .game-card__cover { background: radial-gradient(circle at 75% 25%, rgba(0, 214, 181, 0.34), transparent 60%), linear-gradient(135deg, #071F24 0%, #0F766E 60%, #0369A1 100%); }
+.game-card__monogram { letter-spacing: 0.04em; color: #F4FAFF; text-shadow: 0 2px 12px rgba(5, 8, 17, 0.55); }
+
+@media (max-width: 679px) {
+  .project-card { grid-column: span 12; }
+}
+
+/* Mobile <= 480px: prevent nav horizontal overflow with 5 action buttons */
+@media (max-width: 480px) {
+  .nav__brand-text { display: none; }
+  .nav__brand { min-width: 44px; justify-content: center; padding-right: 0; }
+  .nav__actions { gap: 4px; }
+  .nav .icon-btn { width: 40px; height: 40px; }
+}
