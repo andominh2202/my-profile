@@ -1,4 +1,4 @@
-﻿/* Global Styles — Tokens sourced from src/styles/tokens.css */
+/* Global Styles â€” Tokens sourced from src/styles/tokens.css */
 
 /* ---------- 4. Base Reset & Accessibility Foundations ---------- */
 *,
@@ -1210,7 +1210,7 @@ button {
   background-image: radial-gradient(80% 90% at 100% 0%, rgba(56, 189, 248, 0.08), transparent 55%);
 }
 
-/* Tá»± Ä‘á»™ng giÃ£n toÃ n hÃ ng náº¿u tháº» ghÃ©p cáº·p Ä‘ang áº©n do chÆ°a cÃ³ dá»¯ liá»‡u */
+/* TÃ¡Â»Â± Ã„â€˜Ã¡Â»â„¢ng giÃƒÂ£n toÃƒÂ n hÃƒÂ ng nÃ¡ÂºÂ¿u thÃ¡ÂºÂ» ghÃƒÂ©p cÃ¡ÂºÂ·p Ã„â€˜ang Ã¡ÂºÂ©n do chÃ†Â°a cÃƒÂ³ dÃ¡Â»Â¯ liÃ¡Â»â€¡u */
 .card--about:has(+ .card--gamertags[hidden]) {
   grid-column: span 12;
 }
@@ -2074,7 +2074,7 @@ button {
   color: var(--text-on-accent);
 }
 
-/* ---------- 15. Section: Hobbies (Explicit 4x3 Grid â€” Zero Orphan Gap) ---------- */
+/* ---------- 15. Section: Hobbies (Explicit 4x3 Grid Ã¢â‚¬â€ Zero Orphan Gap) ---------- */
 .hobbies-list {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -2626,7 +2626,7 @@ button {
 }
 
 .toast::before {
-  content: "âœ“ ";
+  content: "Ã¢Å“â€œ ";
   color: var(--status-dot);
   font-weight: 800;
 }
@@ -3001,3 +3001,15 @@ button {
       transform: none !important;
     }
   }
+
+/* ---------- Utility Classes (A11yPanel, Preloader, ErrorBoundary) ---------- */
+.a11y-panel__body { padding: 14px 16px; gap: 12px; max-height: 70vh; }
+.a11y-panel__label { margin-bottom: 8px; }
+.a11y-panel__pills { margin-bottom: 0; }
+.a11y-panel__section { margin-top: 4px; }
+.a11y-panel__opt { display: flex; flex-direction: column; text-align: left; gap: 2px; }
+.a11y-panel__opt-title { font-size: 0.9rem; }
+.a11y-panel__opt-desc { font-size: 0.78rem; color: var(--text-muted); }
+.preloader__skip { margin-top: 8px; min-height: 34px; font-size: 0.75rem; }
+.error-boundary { padding-block: 64px; text-align: center; }
+.error-boundary__desc { margin-top: 12px; color: var(--text-secondary); }

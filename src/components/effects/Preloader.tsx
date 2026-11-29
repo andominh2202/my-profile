@@ -70,8 +70,7 @@ export function Preloader() {
         {!done && (
           <button
             type="button"
-            className="filter-pill"
-            style={{ marginTop: '8px', minHeight: '34px', fontSize: '0.75rem' }}
+            className="filter-pill preloader__skip"
             onClick={dismiss}
           >
             Bỏ qua

@@ -61,7 +61,8 @@ export function AuroraScene({ quality, theme }: AuroraSceneProps) {
         antialias: false,
         powerPreference: 'low-power'
       });
-    } catch {
+    } catch (err) {
+      if (import.meta.env.DEV) console.warn('[AuroraScene] WebGL unavailable:', err);
       return;
     }
 

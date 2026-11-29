@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { SlidersHorizontal, X } from 'lucide-react';
 import type { A11ySettings } from '../../hooks/useA11ySettings';
 import { THEME_OPTIONS, type AuroraTheme } from '../../hooks/useTheme';
@@ -40,6 +41,18 @@ export function A11yPanel({
   onSetQuality,
   onClose
 }: A11yPanelProps) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
@@ -49,12 +62,6 @@ export function A11yPanel({
       aria-modal="true"
       aria-label="Cài đặt hiển thị và trợ năng"
       onClick={onClose}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          onClose();
-        }
-      }}
     >
       <div className="cmd-modal" onClick={(e) => e.stopPropagation()}>
         <div className="term-head">
@@ -67,10 +74,10 @@ export function A11yPanel({
           </button>
         </div>
 
-        <div className="cmd-list" style={{ padding: '14px 16px', gap: '12px', maxHeight: '70vh' }}>
+        <div className="cmd-list a11y-panel__body">
           <div>
-            <div className="cmd-group" style={{ marginBottom: '8px' }}>CHỦ ĐỀ GIAO DIỆN</div>
-            <div className="filter-bar" style={{ marginBottom: 0 }}>
+            <div className="cmd-group a11y-panel__label">CHỦ ĐỀ GIAO DIỆN</div>
+            <div className="filter-bar a11y-panel__pills">
               {THEME_OPTIONS.map((t) => (
                 <button
                   key={t.id}
@@ -86,8 +93,8 @@ export function A11yPanel({
           </div>
 
           <div>
-            <div className="cmd-group" style={{ marginBottom: '8px' }}>CHẤT LƯỢNG ĐỒ HỌA (WEBGL)</div>
-            <div className="filter-bar" style={{ marginBottom: 0 }}>
+            <div className="cmd-group a11y-panel__label">CHẤT LƯỢNG ĐỒ HỌA (WEBGL)</div>
+            <div className="filter-bar a11y-panel__pills">
               {QUALITY_OPTIONS.map((q) => (
                 <button
                   key={q.id}
@@ -102,7 +109,7 @@ export function A11yPanel({
             </div>
           </div>
 
-          <div className="cmd-group" style={{ marginTop: '4px' }}>TRỢ NĂNG</div>
+          <div className="cmd-group a11y-panel__section">TRỢ NĂNG</div>
           {OPTIONS.map((opt) => {
             const active = settings[opt.key];
             return (
@@ -114,9 +121,9 @@ export function A11yPanel({
                 className={`cmd-item${active ? ' is-selected' : ''}`}
                 onClick={() => onToggle(opt.key)}
               >
-                <span style={{ display: 'flex', flexDirection: 'column', textAlign: 'left', gap: '2px' }}>
-                  <strong style={{ fontSize: '0.9rem' }}>{opt.label}</strong>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{opt.desc}</span>
+                <span className="a11y-panel__opt">
+                  <strong className="a11y-panel__opt-title">{opt.label}</strong>
+                  <span className="a11y-panel__opt-desc">{opt.desc}</span>
                 </span>
                 <span className="cmd-group">{active ? 'BẬT' : 'TẮT'}</span>
               </button>

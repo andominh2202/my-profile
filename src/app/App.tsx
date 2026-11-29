@@ -37,11 +37,34 @@ function getInitials(name: string): string {
   return (parts[parts.length - 2].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
 }
 
+const QUALITY_KEY = 'profile-quality-pref';
+
+function getInitialQualityPref(): QualityPreference {
+  if (typeof window === 'undefined') return 'auto';
+  try {
+    const saved = localStorage.getItem(QUALITY_KEY);
+    if (saved === 'auto' || saved === 'high' || saved === 'medium' || saved === 'low') {
+      return saved;
+    }
+  } catch (err) {
+    if (import.meta.env.DEV) console.warn('[App] localStorage read failed:', err);
+  }
+  return 'auto';
+}
+
 export function App() {
   const { theme, setTheme, cycleTheme } = useTheme();
   const { settings: a11y, toggleSetting } = useA11ySettings();
   const detectedQuality = useQualityLevel();
-  const [qualityPref, setQualityPref] = useState<QualityPreference>('auto');
+  const [qualityPref, setQualityPrefState] = useState<QualityPreference>(getInitialQualityPref);
+  const setQualityPref = useCallback((next: QualityPreference) => {
+    setQualityPrefState(next);
+    try {
+      localStorage.setItem(QUALITY_KEY, next);
+    } catch (err) {
+      if (import.meta.env.DEV) console.warn('[App] localStorage write failed:', err);
+    }
+  }, []);
   const resolvedQuality = qualityPref === 'auto' ? detectedQuality : qualityPref;
   const quality = a11y.reduceMotion || a11y.simplifyEffects ? 'low' : resolvedQuality;
   const themeMode = theme === 'polar' ? 'light' : 'dark';

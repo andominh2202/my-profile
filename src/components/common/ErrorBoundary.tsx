@@ -24,9 +24,9 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="container" style={{ paddingBlock: '64px', textAlign: 'center' }}>
+        <div className="container error-boundary">
           <h1>Đã xảy ra lỗi hiển thị</h1>
-          <p style={{ marginTop: '12px', color: 'var(--text-secondary)' }}>
+          <p className="error-boundary__desc">
             Vui lòng tải lại trang để khôi phục trải nghiệm.
           </p>
         </div>

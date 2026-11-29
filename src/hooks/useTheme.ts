@@ -21,8 +21,8 @@ function getInitialTheme(): AuroraTheme {
     if (window.matchMedia?.('(prefers-color-scheme: light)').matches) {
       return 'polar';
     }
-  } catch {
-    // Ignore storage errors
+  } catch (err) {
+    if (import.meta.env.DEV) console.warn('[useTheme] localStorage read failed:', err);
   }
   return 'aurora';
 }

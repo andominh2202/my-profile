@@ -25,8 +25,8 @@ function getInitialA11y(): A11ySettings {
         simplifyEffects: Boolean(parsed.simplifyEffects)
       };
     }
-  } catch {
-    // Ignore
+  } catch (err) {
+    if (import.meta.env.DEV) console.warn('[useA11ySettings] localStorage read failed:', err);
   }
   return { reduceMotion: sysReduce, highContrast: false, largeText: false, simplifyEffects: false };
 }

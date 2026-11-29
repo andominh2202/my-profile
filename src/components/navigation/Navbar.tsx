@@ -39,12 +39,18 @@ export function Navbar({
   const shellRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    if (drawerOpen) {
+      const firstFocusable = drawerRef.current?.querySelector<HTMLElement>('a[href], button:not([disabled])');
+      firstFocusable?.focus();
+    }
+
     const onResize = () => {
       if (window.innerWidth >= 1024 && drawerOpen) setDrawerOpen(false);
     };
     const onClickOutside = (ev: MouseEvent) => {
       if (drawerOpen && shellRef.current && !shellRef.current.contains(ev.target as Node)) {
         setDrawerOpen(false);
+        toggleRef.current?.focus();
       }
     };
     const onKeyDown = (ev: KeyboardEvent) => {
@@ -53,6 +59,23 @@ export function Navbar({
         ev.preventDefault();
         setDrawerOpen(false);
         toggleRef.current?.focus();
+        return;
+      }
+      if (ev.key === 'Tab' && drawerRef.current && toggleRef.current) {
+        const drawerFocusables = Array.from(
+          drawerRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+        );
+        const focusables = [toggleRef.current, ...drawerFocusables];
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (ev.shiftKey && document.activeElement === first) {
+          ev.preventDefault();
+          last.focus();
+        } else if (!ev.shiftKey && document.activeElement === last) {
+          ev.preventDefault();
+          first.focus();
+        }
       }
     };
 
