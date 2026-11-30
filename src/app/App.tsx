@@ -101,20 +101,23 @@ export function App() {
         onNavigate={scrollToSection}
       />
 
-      <main id="main" className="container" tabIndex={-1}>
-        <HeroSection profile={PROFILE} onNavigate={scrollToSection} />
+      <main id="main" className="container main-content" tabIndex={-1}>
+        <HeroSection
+          profile={PROFILE}
+          copiedKey={copiedKey}
+          onCopy={handleCopy}
+          onNavigate={scrollToSection}
+        />
 
-        <div className="sections">
-          <AboutSection profile={PROFILE} />
-          <SkillsSection groups={PROFILE.skillGroups} />
-          <ProjectsSection projects={validProjects} />
-          <TimelineSection items={PROFILE.timeline} />
-          <ConnectSection
-            profile={PROFILE}
-            copiedKey={copiedKey}
-            onCopy={handleCopy}
-          />
-        </div>
+        <AboutSection profile={PROFILE} />
+        <SkillsSection groups={PROFILE.skillGroups} />
+        <ProjectsSection projects={validProjects} />
+        <TimelineSection items={PROFILE.timeline} />
+        <ConnectSection
+          profile={PROFILE}
+          copiedKey={copiedKey}
+          onCopy={handleCopy}
+        />
       </main>
 
       <Footer

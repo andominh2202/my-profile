@@ -40,11 +40,11 @@ export const PROFILE: ProfileData = {
     },
     {
       title: 'Hệ thống & Công cụ (Triển khai cùng AI)',
-      items: ['Linux (Ubuntu)', 'Docker', 'Git / GitHub', 'Vercel', 'Cấu hình Plugin Minecraft']
+      items: ['Linux (Ubuntu)', 'Docker', 'Git / GitHub', 'Vercel']
     },
     {
       title: 'Truyền thông & Sáng tạo (Kỹ năng cá nhân)',
-      items: ['Chụp ảnh & Quay phim (Sony A7 II)', 'Dựng phim (DaVinci Resolve, CapCut)']
+      items: ['Chụp ảnh & Quay phim (Sony A7 II)', 'Dựng phim (CapCut)']
     }
   ],
 
@@ -99,20 +99,6 @@ export const PROFILE: ProfileData = {
         'Ứng dụng chỉnh sửa ảnh trên nền tảng web viết bằng TypeScript, tích hợp các công cụ xử lý ảnh và hỗ trợ AI.',
       tech: ['TypeScript', 'React', 'Web App'],
       repoUrl: 'https://github.com/andominh2202/Photoshop-AI'
-    },
-    {
-      title: 'Auto-ScanForm',
-      description:
-        'Công cụ JavaScript hỗ trợ quét và điền biểu mẫu tự động, giảm thao tác nhập liệu lặp lại.',
-      tech: ['JavaScript', 'Automation'],
-      repoUrl: 'https://github.com/andominh2202/Auto-ScanForm'
-    },
-    {
-      title: 'BTL_Block_Blast',
-      description:
-        'Bài tập lớn game xếp khối Block Blast viết bằng Java, rèn luyện tư duy hướng đối tượng và xử lý logic bảng.',
-      tech: ['Java', 'OOP'],
-      repoUrl: 'https://github.com/andominh2202/BTL_Block_Blast'
     }
   ]
 };

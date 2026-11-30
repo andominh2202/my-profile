@@ -1,5 +1,6 @@
 import { Layers } from 'lucide-react';
 import type { SkillGroup } from '../../types/profile';
+import { onBentoPointerMove } from '../../utils/spotlight';
 
 export function SkillsSection({ groups }: { groups: SkillGroup[] }) {
   if (!groups.length) return null;
@@ -15,7 +16,7 @@ export function SkillsSection({ groups }: { groups: SkillGroup[] }) {
 
       <div className="skills-grid">
         {groups.map((group) => (
-          <div key={group.title} className="skill-group">
+          <div key={group.title} className="bento-card skill-group" onPointerMove={onBentoPointerMove}>
             <h3 className="skill-group__title">{group.title}</h3>
             <ul className="skill-group__list">
               {group.items.map((item) => (

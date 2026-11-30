@@ -1,5 +1,6 @@
 import { GraduationCap } from 'lucide-react';
 import type { TimelineItem } from '../../types/profile';
+import { onBentoPointerMove } from '../../utils/spotlight';
 
 export function TimelineSection({ items }: { items: TimelineItem[] }) {
   if (!items.length) return null;
@@ -15,7 +16,7 @@ export function TimelineSection({ items }: { items: TimelineItem[] }) {
 
       <ol className="timeline-list">
         {items.map((item) => (
-          <li key={item.title} className="timeline-item">
+          <li key={item.title} className="bento-card timeline-item" onPointerMove={onBentoPointerMove}>
             <div className="timeline-item__meta">
               <span className="timeline-badge">{item.type}</span>
               <span className="timeline-item__period">{item.period}</span>

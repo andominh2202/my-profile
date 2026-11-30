@@ -1,6 +1,7 @@
 import { Mail } from 'lucide-react';
 import type { ProfileData } from '../../types/profile';
 import { safeUrl } from '../../utils/clipboard';
+import { onBentoPointerMove } from '../../utils/spotlight';
 import { SocialIcon } from '../social/SocialIcons';
 
 interface ConnectSectionProps {
@@ -19,11 +20,11 @@ export function ConnectSection({ profile, copiedKey, onCopy }: ConnectSectionPro
         <h2 id="connect-title" className="section__title">Liên hệ</h2>
       </header>
 
-      <div className="connect-card">
+      <div className="bento-card connect-card" onPointerMove={onBentoPointerMove}>
         <div className="connect__copy">
-          <h3 className="connect__title">Kết nối &amp; trao đổi công việc</h3>
+          <h3 className="connect__title">Góp ý &amp; Kết nối</h3>
           <p className="connect__desc">
-            Nếu bạn muốn trao đổi về dự án web, hệ thống hoặc hợp tác kỹ thuật, hãy liên hệ trực tiếp qua các kênh bên cạnh.
+            Nếu bạn muốn góp ý cho trang web hoặc kết nối trao đổi thêm, hãy liên hệ trực tiếp với mình qua các kênh bên cạnh.
           </p>
         </div>
 
