@@ -44,7 +44,7 @@
   --radius-full: 9999px;
 
   /* Layout & Spacing */
-  --container-max: 1040px;
+  --container-max: min(1280px, 92vw);
   --nav-height: 64px;
   --section-gap: 64px;
 
