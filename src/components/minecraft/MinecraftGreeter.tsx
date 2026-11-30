@@ -17,7 +17,7 @@ interface SpawnSpot {
 
 function randomSpot(): SpawnSpot {
   const side = Math.random() < 0.5 ? 'left' : 'right';
-  const bottomPx = 20 + Math.floor(Math.random() * 140);
+  const bottomPx = 16 + Math.floor(Math.random() * 140);
   return { side, bottomPx };
 }
 
@@ -32,11 +32,11 @@ export function MinecraftGreeter({ username, skinUrl, capeUrl }: MinecraftGreete
     const triggerAppearance = () => {
       setSpot(randomSpot());
       setVisible(true);
-      hideTimer = window.setTimeout(() => setVisible(false), 6500);
+      hideTimer = window.setTimeout(() => setVisible(false), 4300);
     };
 
-    const firstTimer = window.setTimeout(triggerAppearance, 2200);
-    const interval = window.setInterval(triggerAppearance, 18000);
+    const firstTimer = window.setTimeout(triggerAppearance, 1800);
+    const interval = window.setInterval(triggerAppearance, 15000);
 
     return () => {
       window.clearTimeout(firstTimer);
@@ -56,7 +56,7 @@ export function MinecraftGreeter({ username, skinUrl, capeUrl }: MinecraftGreete
       <div className="mc-greeter__bubble">{username} · Hi!</div>
       <div className="mc-greeter__stage">
         <Suspense fallback={null}>
-          <MinecraftCharacter skinUrl={skinUrl} capeUrl={capeUrl} />
+          <MinecraftCharacter skinUrl={skinUrl} capeUrl={capeUrl} side={spot.side} />
         </Suspense>
       </div>
     </aside>
