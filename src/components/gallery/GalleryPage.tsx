@@ -1,0 +1,91 @@
+import { ArrowLeft, Camera, GraduationCap, Image as ImageIcon, Server } from 'lucide-react';
+import { useState } from 'react';
+import type { GallerySectionData } from '../../types/profile';
+import { onBentoPointerMove } from '../../utils/spotlight';
+
+interface GalleryPageProps {
+  sections: GallerySectionData[];
+  initialFilter?: string;
+  onBack: () => void;
+}
+
+function getSectionIcon(id: string) {
+  if (id === 'utc') return <GraduationCap size={17} />;
+  if (id === 'media-team') return <Camera size={17} />;
+  if (id === 'novachillmc') return <Server size={17} />;
+  return <ImageIcon size={17} />;
+}
+
+export function GalleryPage({ sections, initialFilter = 'all', onBack }: GalleryPageProps) {
+  const [filter, setFilter] = useState(initialFilter);
+  const visibleSections = filter === 'all' ? sections : sections.filter((s) => s.id === filter);
+
+  return (
+    <div className="gallery-page">
+      <div className="gallery-page__header">
+        <button type="button" className="btn btn--secondary" onClick={onBack}>
+          <ArrowLeft size={16} aria-hidden="true" />
+          <span>Quay lại hồ sơ</span>
+        </button>
+
+        <div className="gallery-page__titles">
+          <h1 className="section__title">Thư viện hình ảnh</h1>
+          <p className="gallery-page__sub">
+            Lưu giữ riêng từng góc kỷ niệm: Trường ĐH Giao thông Vận tải (UTC), Đội Truyền thông và Server NovaChillMC.
+          </p>
+        </div>
+
+        <div className="gallery-tabs" role="tablist" aria-label="Lọc album ảnh">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={filter === 'all'}
+            className={`gallery-tab${filter === 'all' ? ' is-active' : ''}`}
+            onClick={() => setFilter('all')}
+          >
+            Tất cả
+          </button>
+          {sections.map((sec) => (
+            <button
+              key={sec.id}
+              type="button"
+              role="tab"
+              aria-selected={filter === sec.id}
+              className={`gallery-tab${filter === sec.id ? ' is-active' : ''}`}
+              onClick={() => setFilter(sec.id)}
+            >
+              {sec.id === 'utc' ? 'Ảnh trường UTC' : sec.id === 'media-team' ? 'Đội Truyền thông' : 'NovaChillMC'}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="gallery-sections">
+        {visibleSections.map((sec) => (
+          <section key={sec.id} id={`gallery-${sec.id}`} className="section" aria-labelledby={`gallery-title-${sec.id}`}>
+            <header className="section__head">
+              <span className="section__icon" aria-hidden="true">
+                {getSectionIcon(sec.id)}
+              </span>
+              <div>
+                <h2 id={`gallery-title-${sec.id}`} className="section__title">{sec.title}</h2>
+                <p className="gallery-section__sub">{sec.subtitle}</p>
+              </div>
+            </header>
+
+            <div className="gallery-grid">
+              {sec.photos.map((photo) => (
+                <figure key={photo.src} className="bento-card gallery-card" onPointerMove={onBentoPointerMove}>
+                  <div className="gallery-card__media">
+                    <img src={photo.src} alt={photo.alt} loading="lazy" width={800} height={450} />
+                  </div>
+                  <figcaption className="gallery-card__caption">{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}

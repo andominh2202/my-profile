@@ -1,8 +1,13 @@
-import { ArrowRight, Check, Copy, GraduationCap, MapPin } from 'lucide-react';
+import { lazy, Suspense } from 'react';
+import { ArrowRight, Check, Copy, MapPin } from 'lucide-react';
 import type { ProfileData } from '../../types/profile';
 import { safeUrl } from '../../utils/clipboard';
 import { onBentoPointerMove } from '../../utils/spotlight';
 import { SocialIcon } from '../social/SocialIcons';
+
+const MinecraftCharacter = lazy(() =>
+  import('../minecraft/MinecraftCharacter').then((m) => ({ default: m.MinecraftCharacter }))
+);
 
 interface HeroSectionProps {
   profile: ProfileData;
@@ -12,9 +17,6 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ profile, copiedKey, onCopy, onNavigate }: HeroSectionProps) {
-  const featuredTags = ['React', 'Next.js', 'TypeScript', 'PostgreSQL', 'AI-Assisted'];
-  const quickSocials = profile.socials.slice(0, 3);
-
   return (
     <section id="top" className="hero-bento" aria-labelledby="hero-name" tabIndex={-1}>
       <article className="bento-card hero-bento__intro" onPointerMove={onBentoPointerMove}>
@@ -61,29 +63,25 @@ export function HeroSection({ profile, copiedKey, onCopy, onNavigate }: HeroSect
         </div>
       </article>
 
-      <article className="bento-card hero-bento__status" onPointerMove={onBentoPointerMove}>
-        <span className="bento-label">Trạng thái &amp; Stack</span>
-
-        <div className="status-badge">
-          <span className="status-badge__dot" aria-hidden="true" />
-          <span>{profile.status}</span>
+      <article className="bento-card hero-bento__mc" onPointerMove={onBentoPointerMove}>
+        <div className="mc-card__head">
+          <span className="bento-label">Minecraft · {profile.minecraft.username}</span>
+          <span className="status-badge__dot" aria-hidden="true" title={profile.status} />
         </div>
 
-        <div className="status-meta">
-          <div className="status-meta__line">
-            <GraduationCap size={15} aria-hidden="true" />
-            <span>CNTT — ĐH GTVT (UTC)</span>
-          </div>
-          <div className="status-meta__line">
-            <MapPin size={15} aria-hidden="true" />
+        <Suspense fallback={<div className="mc-stage mc-stage--loading" aria-hidden="true" />}>
+          <MinecraftCharacter
+            skinUrl={profile.minecraft.skinUrl}
+            capeUrl={profile.minecraft.capeUrl}
+          />
+        </Suspense>
+
+        <div className="mc-card__foot">
+          <span className="mc-card__greet">Đang vẫy chào · Skin &amp; Cape</span>
+          <span className="mc-card__loc">
+            <MapPin size={12} aria-hidden="true" />
             <span>{profile.location}</span>
-          </div>
-        </div>
-
-        <div className="mini-tags" aria-label="Công nghệ sử dụng">
-          {featuredTags.map((tag) => (
-            <span key={tag} className="mini-tag">{tag}</span>
-          ))}
+          </span>
         </div>
       </article>
 
@@ -91,7 +89,7 @@ export function HeroSection({ profile, copiedKey, onCopy, onNavigate }: HeroSect
         <span className="bento-label">Liên kết nhanh</span>
 
         <div className="quick-links">
-          {quickSocials.map((s) => {
+          {profile.socials.map((s) => {
             const url = safeUrl(s.url);
             if (url) {
               return (

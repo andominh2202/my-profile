@@ -15,16 +15,10 @@ export interface SocialItem {
 
 export interface ProjectItem {
   title: string;
-  category?: string;
   description: string;
   tech: string[];
   repoUrl?: string;
   demoUrl?: string;
-  role?: string;
-  period?: string;
-  problem?: string;
-  solution?: string;
-  highlights?: string[];
 }
 
 export interface SkillGroup {
@@ -32,11 +26,26 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface GalleryPhoto {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface TimelineItem {
+  id: string;
   title: string;
   period: string;
   type: 'Học vấn' | 'Hoạt động' | 'Vận hành';
   description: string;
+  photos: GalleryPhoto[];
+}
+
+export interface GallerySectionData {
+  id: string;
+  title: string;
+  subtitle: string;
+  photos: GalleryPhoto[];
 }
 
 export interface ProfileData {
@@ -47,8 +56,17 @@ export interface ProfileData {
   avatar: string;
   location: string;
   status: string;
+  minecraft: {
+    username: string;
+    skinUrl: string;
+    capeUrl: string;
+  };
+  spotify: {
+    playlistUrl: string;
+  };
   socials: SocialItem[];
   skillGroups: SkillGroup[];
   timeline: TimelineItem[];
+  gallerySections: GallerySectionData[];
   projects: ProjectItem[];
 }

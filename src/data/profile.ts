@@ -12,6 +12,16 @@ export const PROFILE: ProfileData = {
   location: 'Việt Nam',
   status: 'Sẵn sàng trao đổi dự án & học hỏi',
 
+  minecraft: {
+    username: 'Nopaniaa26M',
+    skinUrl: 'assets/mc-skin.png',
+    capeUrl: 'assets/mc-cape.png'
+  },
+
+  spotify: {
+    playlistUrl: 'https://open.spotify.com/playlist/0MD6yrNQFFWtP85FWxtblF?si=5108c0f62fd9443f'
+  },
+
   socials: [
     { id: 'github', label: 'GitHub', handle: 'andominh2202', url: 'https://github.com/andominh2202' },
     { id: 'discord', label: 'Discord', handle: 'anwir0612', url: '' },
@@ -40,35 +50,80 @@ export const PROFILE: ProfileData = {
     },
     {
       title: 'Hệ thống & Công cụ (Triển khai cùng AI)',
-      items: ['Linux (Ubuntu)', 'Docker', 'Git / GitHub', 'Vercel']
+      items: ['Linux (Ubuntu)', 'Docker', 'Git / GitHub', 'Vercel', 'Cấu hình Plugin Minecraft']
     },
     {
       title: 'Truyền thông & Sáng tạo (Kỹ năng cá nhân)',
-      items: ['Chụp ảnh & Quay phim (Sony A7 II)', 'Dựng phim (CapCut)']
+      items: ['Chụp ảnh & Quay phim (Sony A7 II)', 'Dựng phim (DaVinci Resolve, CapCut)']
     }
   ],
 
   timeline: [
     {
+      id: 'utc',
       title: 'Trường Đại học Giao thông Vận tải (UTC)',
       period: 'Cuối 2024 – Hiện tại',
       type: 'Học vấn',
       description:
-        'Sinh viên ngành Công nghệ thông tin (CNTT2 - K65). Đang theo học các kiến thức nền tảng về CNTT, phần mềm và cơ sở dữ liệu.'
+        'Sinh viên ngành Công nghệ thông tin (CNTT2 - K65). Đang theo học các kiến thức nền tảng về CNTT, phần mềm và cơ sở dữ liệu.',
+      photos: [
+        { src: 'assets/gallery/utc-1.svg', alt: 'Khuôn viên Trường Đại học Giao thông Vận tải', caption: 'Khuôn viên UTC' },
+        { src: 'assets/gallery/utc-2.svg', alt: 'Góc học tập ngành CNTT', caption: 'Góc học tập CNTT2 - K65' }
+      ]
     },
     {
+      id: 'media-team',
       title: 'Đội Truyền thông — CLB Sinh viên Tình nguyện UTC',
       period: 'Đầu 2026 – Hiện tại',
       type: 'Hoạt động',
       description:
-        'Phụ trách và hướng dẫn kỹ thuật quay chụp, hậu kỳ video và điều phối quy trình truyền thông cho các chiến dịch tình nguyện.'
+        'Phụ trách và hướng dẫn kỹ thuật quay chụp, hậu kỳ video và điều phối quy trình truyền thông cho các chiến dịch tình nguyện.',
+      photos: [
+        { src: 'assets/gallery/media-1.svg', alt: 'Hoạt động quay chụp Đội Truyền thông UTC', caption: 'Quay chụp sự kiện CLB' },
+        { src: 'assets/gallery/media-2.svg', alt: 'Hậu kỳ và chiến dịch tình nguyện UTC', caption: 'Chiến dịch tình nguyện UTC' }
+      ]
     },
     {
+      id: 'novachillmc',
       title: 'Quản trị & Vận hành Server Minecraft (NovaChillMC)',
       period: 'Cuối tháng 3 – Tháng 7',
       type: 'Vận hành',
       description:
-        'Thuê hosting, tự cài đặt, cấu hình plugin và quản lý vận hành server cho cộng đồng người chơi.'
+        'Thuê hosting, tự cài đặt, cấu hình plugin và quản lý vận hành server cho cộng đồng người chơi.',
+      photos: [
+        { src: 'assets/gallery/novachill-1.svg', alt: 'Khu vực Spawn Server NovaChillMC', caption: 'Spawn & Hệ thống server' },
+        { src: 'assets/gallery/novachill-2.svg', alt: 'Cộng đồng người chơi NovaChillMC', caption: 'Hoạt động cộng đồng' }
+      ]
+    }
+  ],
+
+  gallerySections: [
+    {
+      id: 'utc',
+      title: 'Trường Đại học Giao thông Vận tải (UTC)',
+      subtitle: 'Khoảnh khắc học tập và khuôn viên trường từ cuối 2024 – hiện tại.',
+      photos: [
+        { src: 'assets/gallery/utc-1.svg', alt: 'Khuôn viên Trường Đại học Giao thông Vận tải', caption: 'Khuôn viên UTC' },
+        { src: 'assets/gallery/utc-2.svg', alt: 'Góc học tập ngành CNTT', caption: 'Góc học tập CNTT2 - K65' }
+      ]
+    },
+    {
+      id: 'media-team',
+      title: 'Đội Truyền thông — CLB Sinh viên Tình nguyện UTC',
+      subtitle: 'Kỷ niệm quay phim, chụp ảnh và hậu kỳ cùng đội truyền thông từ đầu 2026.',
+      photos: [
+        { src: 'assets/gallery/media-1.svg', alt: 'Hoạt động quay chụp Đội Truyền thông UTC', caption: 'Quay chụp sự kiện CLB' },
+        { src: 'assets/gallery/media-2.svg', alt: 'Hậu kỳ và chiến dịch tình nguyện UTC', caption: 'Chiến dịch tình nguyện UTC' }
+      ]
+    },
+    {
+      id: 'novachillmc',
+      title: 'Quản trị & Vận hành Server Minecraft (NovaChillMC)',
+      subtitle: 'Ảnh lưu niệm quá trình vận hành, cấu hình plugin và cộng đồng NovaChillMC.',
+      photos: [
+        { src: 'assets/gallery/novachill-1.svg', alt: 'Khu vực Spawn Server NovaChillMC', caption: 'Spawn & Hệ thống server' },
+        { src: 'assets/gallery/novachill-2.svg', alt: 'Cộng đồng người chơi NovaChillMC', caption: 'Hoạt động cộng đồng' }
+      ]
     }
   ],
 

@@ -7,7 +7,9 @@ import { AboutSection } from '../components/profile/AboutSection';
 import { SkillsSection } from '../components/profile/SkillsSection';
 import { ProjectsSection } from '../components/projects/ProjectsSection';
 import { TimelineSection } from '../components/profile/TimelineSection';
+import { MusicSection } from '../components/music/MusicSection';
 import { ConnectSection } from '../components/contact/ConnectSection';
+import { GalleryPage } from '../components/gallery/GalleryPage';
 import { Footer } from '../components/common/Footer';
 import { Toast } from '../components/common/Toast';
 
@@ -21,10 +23,13 @@ function getInitials(name: string): string {
 const NAV_ITEMS: NavItem[] = [
   { id: 'about', label: 'Giới thiệu' },
   { id: 'projects', label: 'Dự án' },
+  { id: 'gallery', label: 'Hình ảnh' },
   { id: 'connect', label: 'Liên hệ' }
 ];
 
 export function App() {
+  const [view, setView] = useState<'home' | 'gallery'>('home');
+  const [galleryFilter, setGalleryFilter] = useState<string>('all');
   const [activeId, setActiveId] = useState('about');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState('');
@@ -53,18 +58,39 @@ export function App() {
     toastTimerRef.current = window.setTimeout(() => setToastMsg(''), 2200);
   }, []);
 
-  const scrollToSection = useCallback((id: string) => {
-    const target = document.getElementById(id);
-    if (!target) return;
-    setActiveId(id);
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  const openGallery = useCallback((categoryId = 'all') => {
+    setGalleryFilter(categoryId);
+    setView('gallery');
+    setActiveId('gallery');
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
+  const scrollToSection = useCallback((id: string) => {
+    if (id === 'gallery') {
+      openGallery('all');
+      return;
+    }
+
+    const doScroll = () => {
+      const target = document.getElementById(id);
+      if (!target) return;
+      setActiveId(id);
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    };
+
+    if (view !== 'home') {
+      setView('home');
+      window.setTimeout(doScroll, 40);
+    } else {
+      doScroll();
+    }
+  }, [view, openGallery]);
+
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) return;
-    const sections = NAV_ITEMS
-      .map((item) => document.getElementById(item.id))
+    if (view !== 'home' || !('IntersectionObserver' in window)) return;
+    const sections = ['about', 'projects', 'connect']
+      .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
     if (!sections.length) return;
 
@@ -78,7 +104,7 @@ export function App() {
     );
     sections.forEach((sec) => io.observe(sec));
     return () => io.disconnect();
-  }, []);
+  }, [view]);
 
   useEffect(() => {
     return () => {
@@ -102,22 +128,34 @@ export function App() {
       />
 
       <main id="main" className="container main-content" tabIndex={-1}>
-        <HeroSection
-          profile={PROFILE}
-          copiedKey={copiedKey}
-          onCopy={handleCopy}
-          onNavigate={scrollToSection}
-        />
+        {view === 'gallery' ? (
+          <GalleryPage
+            key={galleryFilter}
+            sections={PROFILE.gallerySections}
+            initialFilter={galleryFilter}
+            onBack={() => scrollToSection('top')}
+          />
+        ) : (
+          <>
+            <HeroSection
+              profile={PROFILE}
+              copiedKey={copiedKey}
+              onCopy={handleCopy}
+              onNavigate={scrollToSection}
+            />
 
-        <AboutSection profile={PROFILE} />
-        <SkillsSection groups={PROFILE.skillGroups} />
-        <ProjectsSection projects={validProjects} />
-        <TimelineSection items={PROFILE.timeline} />
-        <ConnectSection
-          profile={PROFILE}
-          copiedKey={copiedKey}
-          onCopy={handleCopy}
-        />
+            <AboutSection profile={PROFILE} />
+            <SkillsSection groups={PROFILE.skillGroups} />
+            <ProjectsSection projects={validProjects} />
+            <TimelineSection items={PROFILE.timeline} onOpenGallery={openGallery} />
+            <MusicSection playlistUrl={PROFILE.spotify.playlistUrl} />
+            <ConnectSection
+              profile={PROFILE}
+              copiedKey={copiedKey}
+              onCopy={handleCopy}
+            />
+          </>
+        )}
       </main>
 
       <Footer
