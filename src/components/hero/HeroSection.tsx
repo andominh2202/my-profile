@@ -1,13 +1,8 @@
-import { lazy, Suspense } from 'react';
 import { ArrowRight, Check, Copy, MapPin } from 'lucide-react';
 import type { ProfileData } from '../../types/profile';
 import { safeUrl } from '../../utils/clipboard';
 import { onBentoPointerMove } from '../../utils/spotlight';
 import { SocialIcon } from '../social/SocialIcons';
-
-const MinecraftCharacter = lazy(() =>
-  import('../minecraft/MinecraftCharacter').then((m) => ({ default: m.MinecraftCharacter }))
-);
 
 interface HeroSectionProps {
   profile: ProfileData;
@@ -38,6 +33,17 @@ export function HeroSection({ profile, copiedKey, onCopy, onNavigate }: HeroSect
 
         <p className="hero__tagline">{profile.tagline}</p>
 
+        <div className="hero__meta-row">
+          <span className="status-pill">
+            <span className="status-badge__dot" aria-hidden="true" />
+            <span>{profile.status}</span>
+          </span>
+          <span className="status-pill">
+            <MapPin size={13} aria-hidden="true" />
+            <span>{profile.location}</span>
+          </span>
+        </div>
+
         <div className="hero__actions">
           <a
             className="btn btn--primary"
@@ -60,28 +66,6 @@ export function HeroSection({ profile, copiedKey, onCopy, onNavigate }: HeroSect
           >
             <span>Liên hệ</span>
           </a>
-        </div>
-      </article>
-
-      <article className="bento-card hero-bento__mc" onPointerMove={onBentoPointerMove}>
-        <div className="mc-card__head">
-          <span className="bento-label">Minecraft · {profile.minecraft.username}</span>
-          <span className="status-badge__dot" aria-hidden="true" title={profile.status} />
-        </div>
-
-        <Suspense fallback={<div className="mc-stage mc-stage--loading" aria-hidden="true" />}>
-          <MinecraftCharacter
-            skinUrl={profile.minecraft.skinUrl}
-            capeUrl={profile.minecraft.capeUrl}
-          />
-        </Suspense>
-
-        <div className="mc-card__foot">
-          <span className="mc-card__greet">Đang vẫy chào · Skin &amp; Cape</span>
-          <span className="mc-card__loc">
-            <MapPin size={12} aria-hidden="true" />
-            <span>{profile.location}</span>
-          </span>
         </div>
       </article>
 
