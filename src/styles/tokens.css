@@ -47,10 +47,10 @@
   --radius-full: 9999px;
 
   /* Layout & Spacing */
-  --container-max: 1120px;
+  --container-max: 960px;
   --nav-height: 64px;
   --bento-gap: 16px;
-  --section-gap: 48px;
+  --section-gap: 44px;
 
   /* Motion */
   --dur-fast: 180ms;
