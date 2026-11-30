@@ -3,11 +3,11 @@ import type { ProfileData } from '../types/profile';
 export const PROFILE: ProfileData = {
   name: 'Đỗ Minh An',
   nickname: 'Nope0612',
-  tagline: 'Sinh viên CNTT (UTC) · Xây dựng ứng dụng Web Full-stack, công cụ quản trị hệ thống và plugin Java.',
+  tagline: 'Sinh viên CNTT (UTC) · Xây dựng ứng dụng Web & công cụ với AI, quay dựng truyền thông và vận hành server.',
   bio:
     'Mình là Đỗ Minh An (Nope0612), sinh viên ngành Công nghệ thông tin tại Trường Đại học Giao thông Vận tải (UTC). ' +
-    'Mình tập trung phát triển ứng dụng web với React, Next.js, TypeScript, làm việc với cơ sở dữ liệu PostgreSQL/Firestore, ' +
-    'và tự vận hành hạ tầng máy chủ Linux/Docker cùng các plugin Java hiệu năng cao.',
+    'Về mặt lập trình và công nghệ, các sản phẩm web và công cụ mình thực hiện đều có sự hỗ trợ toàn phần từ AI (AI-assisted) chứ không phải kỹ năng code thuần của bản thân. ' +
+    'Thế mạnh thực tế của mình nằm ở truyền thông (quay phim, chụp ảnh, dựng video) và tìm hiểu, cấu hình, vận hành dịch vụ.',
   avatar: 'assets/avatar.svg',
   location: 'Việt Nam',
   status: 'Sẵn sàng trao đổi dự án & học hỏi',
@@ -22,11 +22,11 @@ export const PROFILE: ProfileData = {
 
   skillGroups: [
     {
-      title: 'Web & Frontend',
+      title: 'Web & Frontend (Triển khai cùng AI)',
       items: ['React', 'Next.js', 'TypeScript', 'Vite', 'HTML5 / CSS3']
     },
     {
-      title: 'Backend & Cơ sở dữ liệu',
+      title: 'Backend & Cơ sở dữ liệu (Triển khai cùng AI)',
       items: [
         'Java (JDK 21+)',
         'C# (.NET / WinForms / ASP.NET Core)',
@@ -39,11 +39,11 @@ export const PROFILE: ProfileData = {
       ]
     },
     {
-      title: 'Hệ thống & Công cụ',
-      items: ['Linux (Ubuntu)', 'Docker', 'Git / GitHub', 'Vercel', 'Paper / Purpur Plugin Dev']
+      title: 'Hệ thống & Công cụ (Triển khai cùng AI)',
+      items: ['Linux (Ubuntu)', 'Docker', 'Git / GitHub', 'Vercel', 'Cấu hình Plugin Minecraft']
     },
     {
-      title: 'Truyền thông & Sáng tạo',
+      title: 'Truyền thông & Sáng tạo (Kỹ năng cá nhân)',
       items: ['Chụp ảnh & Quay phim (Sony A7 II)', 'Dựng phim (DaVinci Resolve, CapCut)']
     }
   ],
@@ -51,24 +51,24 @@ export const PROFILE: ProfileData = {
   timeline: [
     {
       title: 'Trường Đại học Giao thông Vận tải (UTC)',
-      period: '2024 – Hiện tại',
+      period: 'Cuối 2024 – Hiện tại',
       type: 'Học vấn',
       description:
-        'Sinh viên ngành Công nghệ thông tin (CNTT2 - K65). Tập trung phát triển phần mềm, lập trình web, cơ sở dữ liệu và thuật toán.'
+        'Sinh viên ngành Công nghệ thông tin (CNTT2 - K65). Đang theo học các kiến thức nền tảng về CNTT, phần mềm và cơ sở dữ liệu.'
     },
     {
       title: 'Đội Truyền thông — CLB Sinh viên Tình nguyện UTC',
-      period: '2024 – Hiện tại',
+      period: 'Đầu 2026 – Hiện tại',
       type: 'Hoạt động',
       description:
         'Phụ trách và hướng dẫn kỹ thuật quay chụp, hậu kỳ video và điều phối quy trình truyền thông cho các chiến dịch tình nguyện.'
     },
     {
-      title: 'Quản trị & Phát triển Server Minecraft (NovaChillMC)',
-      period: '2024 – Hiện tại',
+      title: 'Quản trị & Vận hành Server Minecraft (NovaChillMC)',
+      period: 'Cuối tháng 3 – Tháng 7',
       type: 'Vận hành',
       description:
-        'Tự vận hành hạ tầng Linux/Docker, phát triển plugin Java tùy chỉnh và tối ưu hiệu năng đa nền tảng (Java & Bedrock).'
+        'Thuê hosting, tự cài đặt, cấu hình plugin và quản lý vận hành server cho cộng đồng người chơi.'
     }
   ],
 
