@@ -75,72 +75,44 @@ export const PROFILE: ProfileData = {
   projects: [
     {
       title: 'WebScheduleAI',
-      category: 'Web App · AI/OCR',
-      role: 'Full-stack Developer',
       description:
-        'Web quản lý và sắp xếp thời khóa biểu thông minh, hỗ trợ import Excel, Google Sheets và trích xuất ảnh lịch học bằng OCR/AI có xem trước trước khi lưu.',
-      problem:
-        'Nhập tay lịch học từ nhiều định dạng (ảnh chụp, bảng Excel, Google Sheets) tốn thời gian và dễ sai sót.',
-      solution:
-        'Xây dựng luồng nhập liệu đa nguồn kết hợp OCR/AI tự nhận diện tiết học, cho phép rà soát và chỉnh sửa trên bảng xem trước trước khi lưu vào PostgreSQL.',
-      highlights: [
-        'Hỗ trợ import trực tiếp từ Excel, Google Sheets và ảnh chụp lịch học.',
-        'Bước xem trước và xác nhận dữ liệu giúp hạn chế lỗi nhận diện OCR.',
-        'Lưu trữ đồng bộ với PostgreSQL + Prisma và triển khai trên Vercel.'
-      ],
+        'Web quản lý và sắp xếp thời khóa biểu thông minh, hỗ trợ import Excel, Google Sheets và trích xuất ảnh lịch học bằng OCR/AI.',
       tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Vercel'],
-      repoUrl: 'https://github.com/andominh2202/WebScheduleAI'
+      repoUrl: 'https://github.com/andominh2202/webscheduleai'
     },
     {
-      title: 'Minecraft Server Manager',
-      category: 'Web Panel · Agent',
-      role: 'Full-stack & Systems Developer',
+      title: 'WebTT-AI — Quản lý Trung tâm (Đang phát triển)',
       description:
-        'Hệ thống Web Panel và Agent hoạt động độc lập để quản lý server Minecraft Paper/Purpur, theo dõi CPU/RAM/TPS thời gian thực, console, plugin và backup.',
-      problem:
-        'Quản trị server Minecraft qua SSH thủ công khó theo dõi tài nguyên trực quan và bất tiện khi cần quản lý plugin hoặc sao lưu nhanh.',
-      solution:
-        'Tách riêng Agent chạy cùng server và giao diện Web Panel bằng React + TypeScript để điều khiển console, giám sát tài nguyên và thao tác backup tập trung.',
-      highlights: [
-        'Theo dõi CPU, RAM và TPS theo thời gian thực.',
-        'Tích hợp console điều khiển trực tiếp, quản lý plugin và lịch sao lưu.',
-        'Kiến trúc Panel + Agent tách biệt, phù hợp vận hành Paper/Purpur.'
-      ],
-      tech: ['TypeScript', 'React', 'Node.js', 'Paper/Purpur']
+        'Ứng dụng web quản lý học viên, lớp học và lịch dạy cho trung tâm gia sư trên Firestore (hiện vẫn đang hoàn thiện thêm tính năng).',
+      tech: ['React', 'JavaScript', 'Vite', 'Firebase Firestore'],
+      repoUrl: 'https://github.com/andominh2202/WebTT-AI'
     },
     {
-      title: 'NovaInteractions',
-      category: 'Minecraft Plugin',
-      role: 'Plugin Developer',
+      title: 'Bộ Plugin Minecraft Server (Thử nghiệm)',
       description:
-        'Plugin Java tùy chỉnh cho server Minecraft bổ sung hoạt ảnh tương tác người chơi, tích hợp blueprint ModelEngine và hiệu ứng hạt tối ưu hiệu năng.',
-      problem:
-        'Các tương tác mặc định trong Minecraft còn đơn điệu, trong khi hiệu ứng tùy chỉnh dễ gây tụt TPS nếu không kiểm soát tốt.',
-      solution:
-        'Phát triển plugin trên Java 21 & Paper API tích hợp trực tiếp blueprint ModelEngine và tối ưu chu kỳ cập nhật hiệu ứng hạt.',
-      highlights: [
-        'Bổ sung hoạt ảnh tương tác giữa người chơi ngay trong game.',
-        'Tích hợp mượt với blueprint từ ModelEngine.',
-        'Tối ưu hiệu năng hiệu ứng hạt để giữ ổn định TPS server.'
-      ],
-      tech: ['Java 21', 'Paper API', 'Maven/Gradle', 'ModelEngine']
+        'Tập hợp các plugin đang thử nghiệm và chưa hoàn thiện cho server: AntiLagPro, NovaFarm, NovaInteractions, NovaMine v1.0, NovaWhitelistBridge.',
+      tech: ['Java', 'Paper API', 'ModelEngine', 'Maven/Gradle']
     },
     {
-      title: 'WebTT — Quản lý Trung tâm Gia sư',
-      category: 'Web App · Firestore',
-      role: 'Frontend & Backend Developer',
+      title: 'Photoshop-AI',
       description:
-        'Ứng dụng web quản lý học viên, lớp học và lịch dạy cho trung tâm gia sư, xử lý mượt dữ liệu quy mô hàng nghìn bản ghi trên Firestore.',
-      problem:
-        'Quản lý danh sách học viên, lớp học và lịch dạy quy mô lớn bằng bảng tính rời rạc dễ trùng lịch và chậm khi tra cứu.',
-      solution:
-        'Xây dựng giao diện React + Vite kết nối Firebase Firestore và Node.js để tra cứu, lọc và cập nhật dữ liệu tập trung.',
-      highlights: [
-        'Quản lý tập trung học viên, lớp học và phân công lịch dạy.',
-        'Xử lý mượt dữ liệu quy mô hàng nghìn bản ghi trên Firebase Firestore.',
-        'Giao diện gọn nhẹ, phản hồi nhanh với React + Vite.'
-      ],
-      tech: ['React', 'Vite', 'Firebase Firestore', 'Node.js']
+        'Ứng dụng chỉnh sửa ảnh trên nền tảng web viết bằng TypeScript, tích hợp các công cụ xử lý ảnh và hỗ trợ AI.',
+      tech: ['TypeScript', 'React', 'Web App'],
+      repoUrl: 'https://github.com/andominh2202/Photoshop-AI'
+    },
+    {
+      title: 'Auto-ScanForm',
+      description:
+        'Công cụ JavaScript hỗ trợ quét và điền biểu mẫu tự động, giảm thao tác nhập liệu lặp lại.',
+      tech: ['JavaScript', 'Automation'],
+      repoUrl: 'https://github.com/andominh2202/Auto-ScanForm'
+    },
+    {
+      title: 'BTL_Block_Blast',
+      description:
+        'Bài tập lớn game xếp khối Block Blast viết bằng Java, rèn luyện tư duy hướng đối tượng và xử lý logic bảng.',
+      tech: ['Java', 'OOP'],
+      repoUrl: 'https://github.com/andominh2202/BTL_Block_Blast'
     }
   ]
 };
