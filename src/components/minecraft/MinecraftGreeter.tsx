@@ -32,11 +32,11 @@ export function MinecraftGreeter({ username, skinUrl, capeUrl }: MinecraftGreete
     const triggerAppearance = () => {
       setSpot(randomSpot());
       setVisible(true);
-      hideTimer = window.setTimeout(() => setVisible(false), 4300);
+      hideTimer = window.setTimeout(() => setVisible(false), 5800);
     };
 
     const firstTimer = window.setTimeout(triggerAppearance, 1800);
-    const interval = window.setInterval(triggerAppearance, 15000);
+    const interval = window.setInterval(triggerAppearance, 17000);
 
     return () => {
       window.clearTimeout(firstTimer);
