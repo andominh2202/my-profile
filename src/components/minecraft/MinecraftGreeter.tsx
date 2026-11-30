@@ -12,13 +12,14 @@ interface MinecraftGreeterProps {
 
 interface SpawnSpot {
   side: 'left' | 'right';
-  bottomPx: number;
+  topPct: number;
 }
 
 function randomSpot(): SpawnSpot {
   const side = Math.random() < 0.5 ? 'left' : 'right';
-  const bottomPx = 16 + Math.floor(Math.random() * 140);
-  return { side, bottomPx };
+  // Appear across upper, middle, or lower areas on either side
+  const topPct = 10 + Math.floor(Math.random() * 52);
+  return { side, topPct };
 }
 
 export function MinecraftGreeter({ username, skinUrl, capeUrl }: MinecraftGreeterProps) {
@@ -32,11 +33,11 @@ export function MinecraftGreeter({ username, skinUrl, capeUrl }: MinecraftGreete
     const triggerAppearance = () => {
       setSpot(randomSpot());
       setVisible(true);
-      hideTimer = window.setTimeout(() => setVisible(false), 5800);
+      hideTimer = window.setTimeout(() => setVisible(false), 6000);
     };
 
     const firstTimer = window.setTimeout(triggerAppearance, 1800);
-    const interval = window.setInterval(triggerAppearance, 17000);
+    const interval = window.setInterval(triggerAppearance, 16000);
 
     return () => {
       window.clearTimeout(firstTimer);
@@ -50,7 +51,7 @@ export function MinecraftGreeter({ username, skinUrl, capeUrl }: MinecraftGreete
   return (
     <aside
       className={`mc-greeter mc-greeter--${spot.side}`}
-      style={{ bottom: `${spot.bottomPx}px` }}
+      style={{ top: `${spot.topPct}%` }}
       aria-label={`${username} đang vẫy chào`}
     >
       <div className="mc-greeter__bubble">{username} · Hi!</div>
