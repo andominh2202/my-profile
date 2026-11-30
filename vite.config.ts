@@ -11,9 +11,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          vendor: ['react', 'react-dom'],
-          motion: ['gsap', 'lenis'],
-          webgl: ['three']
+          vendor: ['react', 'react-dom']
         }
       }
     }

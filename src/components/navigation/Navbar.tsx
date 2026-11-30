@@ -1,36 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
-import { Command, Moon, SlidersHorizontal, Sun, Terminal } from 'lucide-react';
-import type { AuroraTheme } from '../../hooks/useTheme';
+import { Github, Menu, X } from 'lucide-react';
 
 export interface NavItem {
   id: string;
   label: string;
-  drawerLabel?: string;
 }
 
 interface NavbarProps {
+  name: string;
   nickname: string;
   initials: string;
+  githubUrl: string;
   items: NavItem[];
   activeId: string;
-  theme: AuroraTheme;
-  onToggleTheme: () => void;
-  onOpenCommand: () => void;
-  onOpenTerminal: () => void;
-  onOpenA11y: () => void;
   onNavigate: (id: string) => void;
 }
 
 export function Navbar({
+  name,
   nickname,
   initials,
+  githubUrl,
   items,
   activeId,
-  theme,
-  onToggleTheme,
-  onOpenCommand,
-  onOpenTerminal,
-  onOpenA11y,
   onNavigate
 }: NavbarProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -45,7 +37,7 @@ export function Navbar({
     }
 
     const onResize = () => {
-      if (window.innerWidth >= 1024 && drawerOpen) setDrawerOpen(false);
+      if (window.innerWidth >= 768 && drawerOpen) setDrawerOpen(false);
     };
     const onClickOutside = (ev: MouseEvent) => {
       if (drawerOpen && shellRef.current && !shellRef.current.contains(ev.target as Node)) {
@@ -66,7 +58,7 @@ export function Navbar({
           drawerRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
         );
         const focusables = [toggleRef.current, ...drawerFocusables];
-        if (focusables.length === 0) return;
+        if (!focusables.length) return;
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
         if (ev.shiftKey && document.activeElement === first) {
@@ -106,7 +98,8 @@ export function Navbar({
             onClick={(e) => handleLinkClick(e, 'top')}
           >
             <span className="nav__logo" aria-hidden="true">{initials}</span>
-            <span className="nav__brand-text">{nickname}</span>
+            <span>{nickname}</span>
+            <span className="nav__brand-sub" aria-hidden="true">/ {name}</span>
           </a>
 
           <ul className="nav__list">
@@ -128,71 +121,28 @@ export function Navbar({
           </ul>
 
           <div className="nav__actions">
-            <button
-              className="icon-btn"
-              type="button"
-              onClick={onOpenCommand}
-              aria-label="Mở bảng lệnh nhanh (Ctrl+K)"
-              title="Bảng lệnh nhanh (Ctrl+K)"
-            >
-              <Command size={18} aria-hidden="true" />
-            </button>
-
-            <button
-              className="icon-btn"
-              type="button"
-              onClick={onOpenTerminal}
-              aria-label="Mở Developer Terminal"
-              title="Developer Terminal"
-            >
-              <Terminal size={18} aria-hidden="true" />
-            </button>
-
-            <button
-              className="icon-btn"
-              type="button"
-              onClick={onOpenA11y}
-              aria-label="Mở cài đặt trợ năng"
-              title="Trợ năng & Hiển thị"
-            >
-              <SlidersHorizontal size={18} aria-hidden="true" />
-            </button>
-
-            <button
-              id="theme-toggle"
-              className="icon-btn theme-toggle"
-              type="button"
-              onClick={onToggleTheme}
-              aria-pressed={theme === 'polar'}
-              aria-label={`Đổi giao diện (hiện tại: ${theme})`}
-              title="Đổi giao diện (Aurora / Midnight / Cyber / Polar Light)"
-            >
-              {theme === 'polar' ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
-            </button>
-
             <a
-              className="btn btn--primary btn--nav"
-              href="#connect"
-              onClick={(e) => handleLinkClick(e, 'connect')}
+              className="nav__cta nav__cta--desktop"
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Mở GitHub của Đỗ Minh An (mở tab mới)"
             >
-              Kết nối
+              <Github size={16} aria-hidden="true" />
+              <span>GitHub</span>
             </a>
 
             <button
               ref={toggleRef}
               id="nav-toggle"
-              className="icon-btn nav__toggle"
+              className="nav__toggle"
               type="button"
               aria-label={drawerOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
               aria-expanded={drawerOpen}
               aria-controls="nav-drawer"
               onClick={() => setDrawerOpen((v) => !v)}
             >
-              <span className="nav__bars" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </span>
+              {drawerOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
             </button>
           </div>
         </nav>
@@ -205,26 +155,27 @@ export function Navbar({
           hidden={!drawerOpen}
         >
           <ul className="nav__drawer-list">
-            {items
-              .filter((i) => i.id !== 'connect')
-              .map((item) => (
-                <li key={item.id}>
-                  <a
-                    className={`nav__drawer-link${activeId === item.id ? ' is-active' : ''}`}
-                    href={`#${item.id}`}
-                    onClick={(e) => handleLinkClick(e, item.id)}
-                  >
-                    {item.drawerLabel ?? item.label}
-                  </a>
-                </li>
-              ))}
+            {items.map((item) => (
+              <li key={item.id}>
+                <a
+                  className={`nav__drawer-link${activeId === item.id ? ' is-active' : ''}`}
+                  href={`#${item.id}`}
+                  onClick={(e) => handleLinkClick(e, item.id)}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
           </ul>
           <a
-            className="btn btn--primary nav__drawer-cta"
-            href="#connect"
-            onClick={(e) => handleLinkClick(e, 'connect')}
+            className="nav__cta nav__drawer-cta"
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setDrawerOpen(false)}
           >
-            Kết nối &amp; Rủ chơi game
+            <Github size={16} aria-hidden="true" />
+            <span>GitHub</span>
           </a>
         </div>
       </div>

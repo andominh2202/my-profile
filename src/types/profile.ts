@@ -13,33 +13,30 @@ export interface SocialItem {
   url: string;
 }
 
-export interface GamerTagItem {
-  platform: 'riot' | 'minecraft' | string;
-  label: string;
-  value: string;
-}
-
-export interface GameItem {
-  title: string;
-  genre: string;
-  image?: string;
-  note: string;
-}
-
 export interface ProjectItem {
   title: string;
   category?: string;
   description: string;
   tech: string[];
-  image?: string;
   repoUrl?: string;
   demoUrl?: string;
+  role?: string;
+  period?: string;
+  problem?: string;
+  solution?: string;
+  highlights?: string[];
 }
 
-export interface HobbyItem {
-  icon: string;
+export interface SkillGroup {
   title: string;
-  desc: string;
+  items: string[];
+}
+
+export interface TimelineItem {
+  title: string;
+  period: string;
+  type: 'Học vấn' | 'Hoạt động' | 'Vận hành';
+  description: string;
 }
 
 export interface ProfileData {
@@ -48,18 +45,10 @@ export interface ProfileData {
   tagline: string;
   bio: string;
   avatar: string;
-  cover: string;
   location: string;
   status: string;
   socials: SocialItem[];
-  gamerTags: GamerTagItem[];
-  spotify: {
-    playlistUrl: string;
-  };
-  games: GameItem[];
-  hobbies: HobbyItem[];
+  skillGroups: SkillGroup[];
+  timeline: TimelineItem[];
   projects: ProjectItem[];
 }
-
-export type QualityLevel = 'high' | 'medium' | 'low';
-export type ThemeMode = 'dark' | 'light';
