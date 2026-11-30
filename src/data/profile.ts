@@ -68,7 +68,9 @@ export const PROFILE: ProfileData = {
         'Sinh viên ngành Công nghệ thông tin (CNTT2 - K65). Đang theo học các kiến thức nền tảng về CNTT, phần mềm và cơ sở dữ liệu.',
       photos: [
         { src: 'assets/gallery/utc-1.svg', alt: 'Khuôn viên Trường Đại học Giao thông Vận tải', caption: 'Khuôn viên UTC' },
-        { src: 'assets/gallery/utc-2.svg', alt: 'Góc học tập ngành CNTT', caption: 'Góc học tập CNTT2 - K65' }
+        { src: 'assets/gallery/utc-2.svg', alt: 'Góc học tập ngành CNTT', caption: 'Góc học tập CNTT2 - K65' },
+        { src: 'assets/gallery/utc-3.svg', alt: 'Giảng đường và sân trường UTC', caption: 'Giảng đường & Sân trường' },
+        { src: 'assets/gallery/utc-4.svg', alt: 'Hoạt động sinh viên UTC', caption: 'Hoạt động sinh viên' }
       ]
     },
     {
@@ -80,7 +82,9 @@ export const PROFILE: ProfileData = {
         'Phụ trách và hướng dẫn kỹ thuật quay chụp, hậu kỳ video và điều phối quy trình truyền thông cho các chiến dịch tình nguyện.',
       photos: [
         { src: 'assets/gallery/media-1.svg', alt: 'Hoạt động quay chụp Đội Truyền thông UTC', caption: 'Quay chụp sự kiện CLB' },
-        { src: 'assets/gallery/media-2.svg', alt: 'Hậu kỳ và chiến dịch tình nguyện UTC', caption: 'Chiến dịch tình nguyện UTC' }
+        { src: 'assets/gallery/media-2.svg', alt: 'Hậu kỳ và chiến dịch tình nguyện UTC', caption: 'Chiến dịch tình nguyện UTC' },
+        { src: 'assets/gallery/media-3.svg', alt: 'Hậu kỳ video truyền thông', caption: 'Hậu kỳ & Dựng phim' },
+        { src: 'assets/gallery/media-4.svg', alt: 'Thành viên Đội Truyền thông UTC', caption: 'Thành viên Đội Truyền thông' }
       ]
     },
     {
@@ -92,7 +96,9 @@ export const PROFILE: ProfileData = {
         'Thuê hosting, tự cài đặt, cấu hình plugin và quản lý vận hành server cho cộng đồng người chơi.',
       photos: [
         { src: 'assets/gallery/novachill-1.svg', alt: 'Khu vực Spawn Server NovaChillMC', caption: 'Spawn & Hệ thống server' },
-        { src: 'assets/gallery/novachill-2.svg', alt: 'Cộng đồng người chơi NovaChillMC', caption: 'Hoạt động cộng đồng' }
+        { src: 'assets/gallery/novachill-2.svg', alt: 'Cộng đồng người chơi NovaChillMC', caption: 'Hoạt động cộng đồng' },
+        { src: 'assets/gallery/novachill-3.svg', alt: 'Sự kiện trong server NovaChillMC', caption: 'Sự kiện cộng đồng' },
+        { src: 'assets/gallery/novachill-4.svg', alt: 'Cấu hình plugin NovaChillMC', caption: 'Cấu hình & Plugin' }
       ]
     }
   ],
@@ -104,7 +110,9 @@ export const PROFILE: ProfileData = {
       subtitle: 'Khoảnh khắc học tập và khuôn viên trường từ cuối 2024 – hiện tại.',
       photos: [
         { src: 'assets/gallery/utc-1.svg', alt: 'Khuôn viên Trường Đại học Giao thông Vận tải', caption: 'Khuôn viên UTC' },
-        { src: 'assets/gallery/utc-2.svg', alt: 'Góc học tập ngành CNTT', caption: 'Góc học tập CNTT2 - K65' }
+        { src: 'assets/gallery/utc-2.svg', alt: 'Góc học tập ngành CNTT', caption: 'Góc học tập CNTT2 - K65' },
+        { src: 'assets/gallery/utc-3.svg', alt: 'Giảng đường và sân trường UTC', caption: 'Giảng đường & Sân trường' },
+        { src: 'assets/gallery/utc-4.svg', alt: 'Hoạt động sinh viên UTC', caption: 'Hoạt động sinh viên' }
       ]
     },
     {
@@ -113,7 +121,9 @@ export const PROFILE: ProfileData = {
       subtitle: 'Kỷ niệm quay phim, chụp ảnh và hậu kỳ cùng đội truyền thông từ đầu 2026.',
       photos: [
         { src: 'assets/gallery/media-1.svg', alt: 'Hoạt động quay chụp Đội Truyền thông UTC', caption: 'Quay chụp sự kiện CLB' },
-        { src: 'assets/gallery/media-2.svg', alt: 'Hậu kỳ và chiến dịch tình nguyện UTC', caption: 'Chiến dịch tình nguyện UTC' }
+        { src: 'assets/gallery/media-2.svg', alt: 'Hậu kỳ và chiến dịch tình nguyện UTC', caption: 'Chiến dịch tình nguyện UTC' },
+        { src: 'assets/gallery/media-3.svg', alt: 'Hậu kỳ video truyền thông', caption: 'Hậu kỳ & Dựng phim' },
+        { src: 'assets/gallery/media-4.svg', alt: 'Thành viên Đội Truyền thông UTC', caption: 'Thành viên Đội Truyền thông' }
       ]
     },
     {
@@ -122,7 +132,9 @@ export const PROFILE: ProfileData = {
       subtitle: 'Ảnh lưu niệm quá trình vận hành, cấu hình plugin và cộng đồng NovaChillMC.',
       photos: [
         { src: 'assets/gallery/novachill-1.svg', alt: 'Khu vực Spawn Server NovaChillMC', caption: 'Spawn & Hệ thống server' },
-        { src: 'assets/gallery/novachill-2.svg', alt: 'Cộng đồng người chơi NovaChillMC', caption: 'Hoạt động cộng đồng' }
+        { src: 'assets/gallery/novachill-2.svg', alt: 'Cộng đồng người chơi NovaChillMC', caption: 'Hoạt động cộng đồng' },
+        { src: 'assets/gallery/novachill-3.svg', alt: 'Sự kiện trong server NovaChillMC', caption: 'Sự kiện cộng đồng' },
+        { src: 'assets/gallery/novachill-4.svg', alt: 'Cấu hình plugin NovaChillMC', caption: 'Cấu hình & Plugin' }
       ]
     }
   ],

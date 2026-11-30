@@ -1339,3 +1339,181 @@ ol {
     margin-top: 8px;
   }
 }
+
+/* ==========================================================================
+   12. Floating Random Minecraft Greeter & Center-Burst Timeline Gallery
+   ========================================================================== */
+.mc-greeter {
+  position: fixed;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  animation: mcPopIn 360ms var(--ease-out) both;
+}
+
+.mc-greeter--left {
+  left: 16px;
+}
+
+.mc-greeter--right {
+  right: 16px;
+}
+
+.mc-greeter__bubble {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--accent-border);
+  background: var(--bg-card-solid);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.mc-greeter__stage {
+  width: 120px;
+  height: 150px;
+}
+
+.mc-greeter__stage .mc-stage {
+  height: 150px;
+}
+
+@keyframes mcPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.timeline-item__foot {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.timeline-burst-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(7, 9, 14, 0.76);
+  backdrop-filter: blur(8px);
+  animation: fadeBackdrop 200ms ease-out both;
+}
+
+.timeline-burst-modal {
+  width: 100%;
+  max-width: 820px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-hover);
+  background: var(--bg-card-solid);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transform-origin: center center;
+  animation: burstFromCenter 260ms var(--ease-out) both;
+}
+
+@keyframes fadeBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes burstFromCenter {
+  from {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.timeline-burst__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.timeline-burst__title {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.timeline-burst__close {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-inner);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.timeline-burst__close:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.timeline-burst__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.timeline-burst__item {
+  margin: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-inner);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform-origin: center center;
+  animation: burstFromCenter 280ms var(--ease-out) both;
+}
+
+.timeline-burst__item img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.timeline-burst__item figcaption {
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.timeline-burst__foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 679px) {
+  .timeline-burst__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mc-greeter {
+    display: none;
+  }
+}

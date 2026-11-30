@@ -10,6 +10,7 @@ import { TimelineSection } from '../components/profile/TimelineSection';
 import { MusicSection } from '../components/music/MusicSection';
 import { ConnectSection } from '../components/contact/ConnectSection';
 import { GalleryPage } from '../components/gallery/GalleryPage';
+import { MinecraftGreeter } from '../components/minecraft/MinecraftGreeter';
 import { Footer } from '../components/common/Footer';
 import { Toast } from '../components/common/Toast';
 
@@ -162,6 +163,12 @@ export function App() {
         name={PROFILE.name}
         nickname={PROFILE.nickname}
         onBackToTop={() => scrollToSection('top')}
+      />
+
+      <MinecraftGreeter
+        username={PROFILE.minecraft.username}
+        skinUrl={PROFILE.minecraft.skinUrl}
+        capeUrl={PROFILE.minecraft.capeUrl}
       />
 
       <Toast message={toastMsg} />
