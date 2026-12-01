@@ -1,5 +1,5 @@
-import { ArrowLeft, Camera, ChevronLeft, ChevronRight, GraduationCap, HeartHandshake, Image as ImageIcon, Laptop, Maximize2, Server, User } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { ArrowLeft, Camera, GraduationCap, HeartHandshake, Image as ImageIcon, Laptop, Maximize2, Server, User } from 'lucide-react';
+import { useState } from 'react';
 import type { GallerySectionData } from '../../types/profile';
 import { onBentoPointerMove } from '../../utils/spotlight';
 
@@ -28,17 +28,14 @@ const TAB_LABELS: Record<string, string> = {
   novachillmc: 'NovaChillMC'
 };
 
-function AlbumCarousel({ sec, onExpand }: { sec: GallerySectionData; onExpand: () => void }) {
-  const trackRef = useRef<HTMLDivElement | null>(null);
-
-  const scrollTrack = (dir: -1 | 1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * Math.max(el.clientWidth * 0.78, 220), behavior: 'smooth' });
-  };
-
+function AlbumScrollCard({ sec, onExpand }: { sec: GallerySectionData; onExpand: () => void }) {
   return (
-    <section id={`gallery-${sec.id}`} className="bento-card gallery-album" aria-labelledby={`gallery-title-${sec.id}`} onPointerMove={onBentoPointerMove}>
+    <section
+      id={`gallery-${sec.id}`}
+      className="bento-card gallery-album"
+      aria-labelledby={`gallery-title-${sec.id}`}
+      onPointerMove={onBentoPointerMove}
+    >
       <header className="gallery-album__head">
         <div className="section__head">
           <span className="section__icon" aria-hidden="true">
@@ -49,32 +46,17 @@ function AlbumCarousel({ sec, onExpand }: { sec: GallerySectionData; onExpand: (
             <p className="gallery-section__sub">{sec.subtitle}</p>
           </div>
         </div>
-
-        <div className="gallery-album__controls">
-          <button
-            type="button"
-            className="gallery-nav-btn"
-            onClick={() => scrollTrack(-1)}
-            aria-label={`Lướt trái album ${sec.title}`}
-          >
-            <ChevronLeft size={16} />
-          </button>
-          <button
-            type="button"
-            className="gallery-nav-btn"
-            onClick={() => scrollTrack(1)}
-            aria-label={`Lướt phải album ${sec.title}`}
-          >
-            <ChevronRight size={16} />
-          </button>
-        </div>
       </header>
 
-      <div ref={trackRef} className="gallery-carousel" role="region" aria-label={`Danh sách ảnh lướt ngang: ${sec.title}`}>
+      <div
+        className="gallery-grid gallery-grid--scroll"
+        role="region"
+        aria-label={`Danh sách ảnh cuộn dọc: ${sec.title}`}
+      >
         {sec.photos.map((photo) => (
           <figure
             key={photo.src}
-            className="gallery-card gallery-card--slide"
+            className="gallery-card gallery-card--clickable"
             onClick={onExpand}
           >
             <div className="gallery-card__media">
@@ -86,7 +68,7 @@ function AlbumCarousel({ sec, onExpand }: { sec: GallerySectionData; onExpand: (
       </div>
 
       <footer className="gallery-album__foot">
-        <span className="gallery-album__count">{sec.photos.length} ảnh · Lướt ngang để xem</span>
+        <span className="gallery-album__count">{sec.photos.length} ảnh · Cuộn chuột để xem</span>
         <button type="button" className="timeline-preview__more" onClick={onExpand}>
           <Maximize2 size={13} aria-hidden="true" />
           <span>Xem tất cả ({sec.photos.length})</span>
@@ -174,7 +156,7 @@ export function GalleryPage({ sections, initialFilter = 'all', onBack }: Gallery
           ))
         ) : (
           visibleSections.map((sec) => (
-            <AlbumCarousel key={sec.id} sec={sec} onExpand={() => setFilter(sec.id)} />
+            <AlbumScrollCard key={sec.id} sec={sec} onExpand={() => setFilter(sec.id)} />
           ))
         )}
       </div>
