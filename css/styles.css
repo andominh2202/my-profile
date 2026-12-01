@@ -1312,6 +1312,11 @@ ol {
   gap: var(--bento-gap);
 }
 
+#gallery-utc .gallery-card:first-child,
+.timeline-burst__grid--utc .timeline-burst__item:first-child {
+  grid-column: span 2;
+}
+
 .gallery-card {
   gap: 10px;
   padding: 14px;
@@ -1352,6 +1357,9 @@ ol {
   }
   .gallery-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  #gallery-utc .gallery-card:first-child {
+    grid-column: span 1;
   }
   .timeline-preview {
     max-height: 220px;
@@ -1532,6 +1540,9 @@ ol {
 @media (max-width: 679px) {
   .timeline-burst__grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .timeline-burst__grid--utc .timeline-burst__item:first-child {
+    grid-column: span 1;
   }
   .mc-greeter {
     display: none;

@@ -67,10 +67,13 @@ export const PROFILE: ProfileData = {
       description:
         'Sinh viên ngành Công nghệ thông tin (CNTT2 - K65). Đang theo học các kiến thức nền tảng về CNTT, phần mềm và cơ sở dữ liệu.',
       photos: [
-        { src: 'assets/gallery/utc-1.svg', alt: 'Khuôn viên Trường Đại học Giao thông Vận tải', caption: 'Khuôn viên UTC' },
-        { src: 'assets/gallery/utc-2.svg', alt: 'Góc học tập ngành CNTT', caption: 'Góc học tập CNTT2 - K65' },
-        { src: 'assets/gallery/utc-3.svg', alt: 'Giảng đường và sân trường UTC', caption: 'Giảng đường & Sân trường' },
-        { src: 'assets/gallery/utc-4.svg', alt: 'Hoạt động sinh viên UTC', caption: 'Hoạt động sinh viên' }
+        { src: 'assets/gallery/utc-flag.jpg', alt: 'Cờ Tổ quốc tung bay trên nóc tòa nhà biểu tượng UTC', caption: 'Biểu tượng UTC & Cờ Tổ quốc' },
+        { src: 'assets/gallery/utc-a2.jpg', alt: 'Tòa nhà A2 Đại học Giao thông Vận tải', caption: 'Tòa nhà A2 UTC' },
+        { src: 'assets/gallery/utc-a1.jpg', alt: 'Tòa nhà A1 Đại học Giao thông Vận tải', caption: 'Tòa nhà A1 UTC' },
+        { src: 'assets/gallery/utc-sign.jpg', alt: 'Biểu tượng chữ UTC giữa sân trường', caption: 'Sân trường & Chữ UTC' },
+        { src: 'assets/gallery/utc-monument.jpg', alt: 'Bức phù điêu truyền thống trước tòa A4 UTC', caption: 'Phù điêu truyền thống UTC' },
+        { src: 'assets/gallery/utc-hall.jpg', alt: 'Hội trường lớn Đại học Giao thông Vận tải', caption: 'Hội trường lớn UTC' },
+        { src: 'assets/gallery/utc-clock.jpg', alt: 'Tháp đồng hồ trong khuôn viên UTC', caption: 'Tháp đồng hồ UTC' }
       ]
     },
     {
@@ -109,10 +112,13 @@ export const PROFILE: ProfileData = {
       title: 'Trường Đại học Giao thông Vận tải (UTC)',
       subtitle: 'Khoảnh khắc học tập và khuôn viên trường từ cuối 2024 – hiện tại.',
       photos: [
-        { src: 'assets/gallery/utc-1.svg', alt: 'Khuôn viên Trường Đại học Giao thông Vận tải', caption: 'Khuôn viên UTC' },
-        { src: 'assets/gallery/utc-2.svg', alt: 'Góc học tập ngành CNTT', caption: 'Góc học tập CNTT2 - K65' },
-        { src: 'assets/gallery/utc-3.svg', alt: 'Giảng đường và sân trường UTC', caption: 'Giảng đường & Sân trường' },
-        { src: 'assets/gallery/utc-4.svg', alt: 'Hoạt động sinh viên UTC', caption: 'Hoạt động sinh viên' }
+        { src: 'assets/gallery/utc-flag.jpg', alt: 'Cờ Tổ quốc tung bay trên nóc tòa nhà biểu tượng UTC', caption: 'Biểu tượng UTC & Cờ Tổ quốc' },
+        { src: 'assets/gallery/utc-a2.jpg', alt: 'Tòa nhà A2 Đại học Giao thông Vận tải', caption: 'Tòa nhà A2 UTC' },
+        { src: 'assets/gallery/utc-a1.jpg', alt: 'Tòa nhà A1 Đại học Giao thông Vận tải', caption: 'Tòa nhà A1 UTC' },
+        { src: 'assets/gallery/utc-sign.jpg', alt: 'Biểu tượng chữ UTC giữa sân trường', caption: 'Sân trường & Chữ UTC' },
+        { src: 'assets/gallery/utc-monument.jpg', alt: 'Bức phù điêu truyền thống trước tòa A4 UTC', caption: 'Phù điêu truyền thống UTC' },
+        { src: 'assets/gallery/utc-hall.jpg', alt: 'Hội trường lớn Đại học Giao thông Vận tải', caption: 'Hội trường lớn UTC' },
+        { src: 'assets/gallery/utc-clock.jpg', alt: 'Tháp đồng hồ trong khuôn viên UTC', caption: 'Tháp đồng hồ UTC' }
       ]
     },
     {

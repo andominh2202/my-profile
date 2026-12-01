@@ -110,7 +110,7 @@ export function TimelineSection({ items, onOpenGallery }: TimelineSectionProps) 
               </button>
             </header>
 
-            <div className="timeline-burst__grid">
+            <div className={`timeline-burst__grid${activeItem.id === 'utc' ? ' timeline-burst__grid--utc' : ''}`}>
               {activeItem.photos.map((photo, idx) => (
                 <figure
                   key={photo.src}
