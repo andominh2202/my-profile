@@ -82,12 +82,12 @@ export const PROFILE: ProfileData = {
       period: 'Đầu 2026 – Hiện tại',
       type: 'Hoạt động',
       description:
-        'Phụ trách quay phim, chụp ảnh, hậu kỳ video và điều phối quy trình truyền thông cho các hoạt động, sự kiện.',
+        'Phụ trách quay phim, chụp ảnh, hậu kỳ video và lưu giữ những khoảnh khắc cá nhân khi tác nghiệp cùng Đội Truyền thông.',
       photos: [
-        { src: 'assets/gallery/media-1.svg', alt: 'Hoạt động quay chụp Đội Truyền thông', caption: 'Quay chụp sự kiện' },
-        { src: 'assets/gallery/media-2.svg', alt: 'Sản xuất nội dung truyền thông', caption: 'Sản xuất nội dung' },
-        { src: 'assets/gallery/media-3.svg', alt: 'Hậu kỳ video truyền thông', caption: 'Hậu kỳ & Dựng phim' },
-        { src: 'assets/gallery/media-4.svg', alt: 'Thành viên Đội Truyền thông', caption: 'Thành viên Đội Truyền thông' }
+        { src: 'assets/gallery/media-1.svg', alt: 'Ảnh cá nhân khi quay chụp cùng Đội Truyền thông', caption: 'Tác nghiệp quay chụp' },
+        { src: 'assets/gallery/media-2.svg', alt: 'Ảnh bản thân trong Đội Truyền thông', caption: 'Khoảnh khắc trong đội' },
+        { src: 'assets/gallery/media-3.svg', alt: 'Hậu kỳ video cùng Đội Truyền thông', caption: 'Hậu kỳ & Dựng phim' },
+        { src: 'assets/gallery/media-4.svg', alt: 'Kỷ niệm cá nhân tại Đội Truyền thông', caption: 'Kỷ niệm Đội Truyền thông' }
       ]
     },
     {
@@ -160,12 +160,12 @@ export const PROFILE: ProfileData = {
     {
       id: 'media-team',
       title: 'Đội Truyền thông',
-      subtitle: 'Kỷ niệm quay phim, chụp ảnh và hậu kỳ cùng Đội Truyền thông từ đầu 2026.',
+      subtitle: 'Khoảnh khắc của bản thân khi quay phim, chụp ảnh và hoạt động cùng Đội Truyền thông.',
       photos: [
-        { src: 'assets/gallery/media-1.svg', alt: 'Hoạt động quay chụp Đội Truyền thông', caption: 'Quay chụp sự kiện' },
-        { src: 'assets/gallery/media-2.svg', alt: 'Sản xuất nội dung truyền thông', caption: 'Sản xuất nội dung' },
-        { src: 'assets/gallery/media-3.svg', alt: 'Hậu kỳ video truyền thông', caption: 'Hậu kỳ & Dựng phim' },
-        { src: 'assets/gallery/media-4.svg', alt: 'Thành viên Đội Truyền thông', caption: 'Thành viên Đội Truyền thông' }
+        { src: 'assets/gallery/media-1.svg', alt: 'Ảnh cá nhân khi quay chụp cùng Đội Truyền thông', caption: 'Tác nghiệp quay chụp' },
+        { src: 'assets/gallery/media-2.svg', alt: 'Ảnh bản thân trong Đội Truyền thông', caption: 'Khoảnh khắc trong đội' },
+        { src: 'assets/gallery/media-3.svg', alt: 'Hậu kỳ video cùng Đội Truyền thông', caption: 'Hậu kỳ & Dựng phim' },
+        { src: 'assets/gallery/media-4.svg', alt: 'Kỷ niệm cá nhân tại Đội Truyền thông', caption: 'Kỷ niệm Đội Truyền thông' }
       ]
     },
     {
