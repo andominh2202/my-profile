@@ -1,5 +1,5 @@
-import { ArrowLeft, Camera, GraduationCap, HeartHandshake, Image as ImageIcon, Laptop, Server, User } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowLeft, Camera, ChevronLeft, ChevronRight, GraduationCap, HeartHandshake, Image as ImageIcon, Laptop, Maximize2, Server, User } from 'lucide-react';
+import { useRef, useState } from 'react';
 import type { GallerySectionData } from '../../types/profile';
 import { onBentoPointerMove } from '../../utils/spotlight';
 
@@ -28,9 +28,78 @@ const TAB_LABELS: Record<string, string> = {
   novachillmc: 'NovaChillMC'
 };
 
+function AlbumCarousel({ sec, onExpand }: { sec: GallerySectionData; onExpand: () => void }) {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollTrack = (dir: -1 | 1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * Math.max(el.clientWidth * 0.78, 220), behavior: 'smooth' });
+  };
+
+  return (
+    <section id={`gallery-${sec.id}`} className="bento-card gallery-album" aria-labelledby={`gallery-title-${sec.id}`} onPointerMove={onBentoPointerMove}>
+      <header className="gallery-album__head">
+        <div className="section__head">
+          <span className="section__icon" aria-hidden="true">
+            {getSectionIcon(sec.id)}
+          </span>
+          <div>
+            <h2 id={`gallery-title-${sec.id}`} className="gallery-album__title">{sec.title}</h2>
+            <p className="gallery-section__sub">{sec.subtitle}</p>
+          </div>
+        </div>
+
+        <div className="gallery-album__controls">
+          <button
+            type="button"
+            className="gallery-nav-btn"
+            onClick={() => scrollTrack(-1)}
+            aria-label={`Lướt trái album ${sec.title}`}
+          >
+            <ChevronLeft size={16} />
+          </button>
+          <button
+            type="button"
+            className="gallery-nav-btn"
+            onClick={() => scrollTrack(1)}
+            aria-label={`Lướt phải album ${sec.title}`}
+          >
+            <ChevronRight size={16} />
+          </button>
+        </div>
+      </header>
+
+      <div ref={trackRef} className="gallery-carousel" role="region" aria-label={`Danh sách ảnh lướt ngang: ${sec.title}`}>
+        {sec.photos.map((photo) => (
+          <figure
+            key={photo.src}
+            className="gallery-card gallery-card--slide"
+            onClick={onExpand}
+          >
+            <div className="gallery-card__media">
+              <img src={photo.src} alt={photo.alt} loading="lazy" width={800} height={450} />
+            </div>
+            <figcaption className="gallery-card__caption">{photo.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <footer className="gallery-album__foot">
+        <span className="gallery-album__count">{sec.photos.length} ảnh · Lướt ngang để xem</span>
+        <button type="button" className="timeline-preview__more" onClick={onExpand}>
+          <Maximize2 size={13} aria-hidden="true" />
+          <span>Xem tất cả ({sec.photos.length})</span>
+        </button>
+      </footer>
+    </section>
+  );
+}
+
 export function GalleryPage({ sections, initialFilter = 'all', onBack }: GalleryPageProps) {
   const [filter, setFilter] = useState(initialFilter);
   const visibleSections = filter === 'all' ? sections : sections.filter((s) => s.id === filter);
+  const isSingle = visibleSections.length === 1;
 
   return (
     <div className="gallery-page">
@@ -72,31 +141,42 @@ export function GalleryPage({ sections, initialFilter = 'all', onBack }: Gallery
         </div>
       </div>
 
-      <div className={`gallery-sections${visibleSections.length === 1 ? ' gallery-sections--single' : ''}`}>
-        {visibleSections.map((sec) => (
-          <section key={sec.id} id={`gallery-${sec.id}`} className="bento-card gallery-album" aria-labelledby={`gallery-title-${sec.id}`} onPointerMove={onBentoPointerMove}>
-            <header className="section__head">
-              <span className="section__icon" aria-hidden="true">
-                {getSectionIcon(sec.id)}
-              </span>
-              <div>
-                <h2 id={`gallery-title-${sec.id}`} className="gallery-album__title">{sec.title}</h2>
-                <p className="gallery-section__sub">{sec.subtitle}</p>
-              </div>
-            </header>
-
-            <div className="gallery-grid">
-              {sec.photos.map((photo) => (
-                <figure key={photo.src} className="gallery-card">
-                  <div className="gallery-card__media">
-                    <img src={photo.src} alt={photo.alt} loading="lazy" width={800} height={450} />
+      <div className={`gallery-sections${isSingle ? ' gallery-sections--single' : ''}`}>
+        {isSingle ? (
+          visibleSections.map((sec) => (
+            <section key={sec.id} id={`gallery-${sec.id}`} className="bento-card gallery-album" aria-labelledby={`gallery-title-${sec.id}`} onPointerMove={onBentoPointerMove}>
+              <header className="gallery-album__head">
+                <div className="section__head">
+                  <span className="section__icon" aria-hidden="true">
+                    {getSectionIcon(sec.id)}
+                  </span>
+                  <div>
+                    <h2 id={`gallery-title-${sec.id}`} className="gallery-album__title">{sec.title}</h2>
+                    <p className="gallery-section__sub">{sec.subtitle}</p>
                   </div>
-                  <figcaption className="gallery-card__caption">{photo.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </section>
-        ))}
+                </div>
+                <button type="button" className="btn btn--secondary" onClick={() => setFilter('all')}>
+                  <span>Tất cả album</span>
+                </button>
+              </header>
+
+              <div className="gallery-grid">
+                {sec.photos.map((photo) => (
+                  <figure key={photo.src} className="gallery-card">
+                    <div className="gallery-card__media">
+                      <img src={photo.src} alt={photo.alt} loading="lazy" width={800} height={450} />
+                    </div>
+                    <figcaption className="gallery-card__caption">{photo.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          ))
+        ) : (
+          visibleSections.map((sec) => (
+            <AlbumCarousel key={sec.id} sec={sec} onExpand={() => setFilter(sec.id)} />
+          ))
+        )}
       </div>
     </div>
   );
