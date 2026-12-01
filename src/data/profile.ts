@@ -78,16 +78,30 @@ export const PROFILE: ProfileData = {
     },
     {
       id: 'media-team',
-      title: 'Đội Truyền thông — CLB Sinh viên Tình nguyện UTC',
+      title: 'Đội Truyền thông',
       period: 'Đầu 2026 – Hiện tại',
       type: 'Hoạt động',
       description:
-        'Phụ trách và hướng dẫn kỹ thuật quay chụp, hậu kỳ video và điều phối quy trình truyền thông cho các chiến dịch tình nguyện.',
+        'Phụ trách quay phim, chụp ảnh, hậu kỳ video và điều phối quy trình truyền thông cho các hoạt động, sự kiện.',
       photos: [
-        { src: 'assets/gallery/media-1.svg', alt: 'Hoạt động quay chụp Đội Truyền thông UTC', caption: 'Quay chụp sự kiện CLB' },
-        { src: 'assets/gallery/media-2.svg', alt: 'Hậu kỳ và chiến dịch tình nguyện UTC', caption: 'Chiến dịch tình nguyện UTC' },
+        { src: 'assets/gallery/media-1.svg', alt: 'Hoạt động quay chụp Đội Truyền thông', caption: 'Quay chụp sự kiện' },
+        { src: 'assets/gallery/media-2.svg', alt: 'Sản xuất nội dung truyền thông', caption: 'Sản xuất nội dung' },
         { src: 'assets/gallery/media-3.svg', alt: 'Hậu kỳ video truyền thông', caption: 'Hậu kỳ & Dựng phim' },
-        { src: 'assets/gallery/media-4.svg', alt: 'Thành viên Đội Truyền thông UTC', caption: 'Thành viên Đội Truyền thông' }
+        { src: 'assets/gallery/media-4.svg', alt: 'Thành viên Đội Truyền thông', caption: 'Thành viên Đội Truyền thông' }
+      ]
+    },
+    {
+      id: 'volunteer-club',
+      title: 'CLB Sinh viên Tình nguyện UTC',
+      period: 'Đầu 2026 – Hiện tại',
+      type: 'Hoạt động',
+      description:
+        'Tham gia các chiến dịch tình nguyện vì cộng đồng, hỗ trợ tổ chức và đồng hành cùng sinh viên UTC.',
+      photos: [
+        { src: 'assets/gallery/volunteer-1.svg', alt: 'Chiến dịch CLB Sinh viên Tình nguyện UTC', caption: 'Chiến dịch tình nguyện' },
+        { src: 'assets/gallery/volunteer-2.svg', alt: 'Hoạt động tiếp sức tại UTC', caption: 'Hoạt động tiếp sức' },
+        { src: 'assets/gallery/volunteer-3.svg', alt: 'Hoạt động cộng đồng CLB SVTN UTC', caption: 'Hoạt động cộng đồng' },
+        { src: 'assets/gallery/volunteer-4.svg', alt: 'Kỷ niệm cùng CLB Sinh viên Tình nguyện UTC', caption: 'Kỷ niệm CLB SVTN UTC' }
       ]
     },
     {
@@ -123,13 +137,24 @@ export const PROFILE: ProfileData = {
     },
     {
       id: 'media-team',
-      title: 'Đội Truyền thông — CLB Sinh viên Tình nguyện UTC',
-      subtitle: 'Kỷ niệm quay phim, chụp ảnh và hậu kỳ cùng đội truyền thông từ đầu 2026.',
+      title: 'Đội Truyền thông',
+      subtitle: 'Kỷ niệm quay phim, chụp ảnh và hậu kỳ cùng Đội Truyền thông từ đầu 2026.',
       photos: [
-        { src: 'assets/gallery/media-1.svg', alt: 'Hoạt động quay chụp Đội Truyền thông UTC', caption: 'Quay chụp sự kiện CLB' },
-        { src: 'assets/gallery/media-2.svg', alt: 'Hậu kỳ và chiến dịch tình nguyện UTC', caption: 'Chiến dịch tình nguyện UTC' },
+        { src: 'assets/gallery/media-1.svg', alt: 'Hoạt động quay chụp Đội Truyền thông', caption: 'Quay chụp sự kiện' },
+        { src: 'assets/gallery/media-2.svg', alt: 'Sản xuất nội dung truyền thông', caption: 'Sản xuất nội dung' },
         { src: 'assets/gallery/media-3.svg', alt: 'Hậu kỳ video truyền thông', caption: 'Hậu kỳ & Dựng phim' },
-        { src: 'assets/gallery/media-4.svg', alt: 'Thành viên Đội Truyền thông UTC', caption: 'Thành viên Đội Truyền thông' }
+        { src: 'assets/gallery/media-4.svg', alt: 'Thành viên Đội Truyền thông', caption: 'Thành viên Đội Truyền thông' }
+      ]
+    },
+    {
+      id: 'volunteer-club',
+      title: 'CLB Sinh viên Tình nguyện UTC',
+      subtitle: 'Khoảnh khắc đồng hành và các chiến dịch tình nguyện cùng CLB từ đầu 2026.',
+      photos: [
+        { src: 'assets/gallery/volunteer-1.svg', alt: 'Chiến dịch CLB Sinh viên Tình nguyện UTC', caption: 'Chiến dịch tình nguyện' },
+        { src: 'assets/gallery/volunteer-2.svg', alt: 'Hoạt động tiếp sức tại UTC', caption: 'Hoạt động tiếp sức' },
+        { src: 'assets/gallery/volunteer-3.svg', alt: 'Hoạt động cộng đồng CLB SVTN UTC', caption: 'Hoạt động cộng đồng' },
+        { src: 'assets/gallery/volunteer-4.svg', alt: 'Kỷ niệm cùng CLB Sinh viên Tình nguyện UTC', caption: 'Kỷ niệm CLB SVTN UTC' }
       ]
     },
     {

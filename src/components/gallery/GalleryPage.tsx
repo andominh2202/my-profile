@@ -1,4 +1,4 @@
-import { ArrowLeft, Camera, GraduationCap, Image as ImageIcon, Server } from 'lucide-react';
+import { ArrowLeft, Camera, GraduationCap, HeartHandshake, Image as ImageIcon, Server } from 'lucide-react';
 import { useState } from 'react';
 import type { GallerySectionData } from '../../types/profile';
 import { onBentoPointerMove } from '../../utils/spotlight';
@@ -12,9 +12,17 @@ interface GalleryPageProps {
 function getSectionIcon(id: string) {
   if (id === 'utc') return <GraduationCap size={17} />;
   if (id === 'media-team') return <Camera size={17} />;
+  if (id === 'volunteer-club') return <HeartHandshake size={17} />;
   if (id === 'novachillmc') return <Server size={17} />;
   return <ImageIcon size={17} />;
 }
+
+const TAB_LABELS: Record<string, string> = {
+  utc: 'Ảnh trường UTC',
+  'media-team': 'Đội Truyền thông',
+  'volunteer-club': 'CLB SVTN UTC',
+  novachillmc: 'NovaChillMC'
+};
 
 export function GalleryPage({ sections, initialFilter = 'all', onBack }: GalleryPageProps) {
   const [filter, setFilter] = useState(initialFilter);
@@ -31,7 +39,7 @@ export function GalleryPage({ sections, initialFilter = 'all', onBack }: Gallery
         <div className="gallery-page__titles">
           <h1 className="section__title">Thư viện hình ảnh</h1>
           <p className="gallery-page__sub">
-            Lưu giữ riêng từng góc kỷ niệm: Trường ĐH Giao thông Vận tải (UTC), Đội Truyền thông và Server NovaChillMC.
+            Lưu giữ riêng từng góc kỷ niệm: Trường ĐH Giao thông Vận tải (UTC), Đội Truyền thông, CLB Sinh viên Tình nguyện UTC và Server NovaChillMC.
           </p>
         </div>
 
@@ -54,7 +62,7 @@ export function GalleryPage({ sections, initialFilter = 'all', onBack }: Gallery
               className={`gallery-tab${filter === sec.id ? ' is-active' : ''}`}
               onClick={() => setFilter(sec.id)}
             >
-              {sec.id === 'utc' ? 'Ảnh trường UTC' : sec.id === 'media-team' ? 'Đội Truyền thông' : 'NovaChillMC'}
+              {TAB_LABELS[sec.id] ?? sec.title}
             </button>
           ))}
         </div>
