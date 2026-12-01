@@ -13,7 +13,7 @@ export const PROFILE: ProfileData = {
     'Mình là Đỗ Minh An (Nope0612), sinh viên ngành Công nghệ thông tin tại Trường Đại học Giao thông Vận tải (UTC). ' +
     'Về mặt lập trình và công nghệ, các sản phẩm web và công cụ mình thực hiện đều có sự hỗ trợ toàn phần từ AI (AI-assisted) chứ không phải kỹ năng code thuần của bản thân. ' +
     'Thế mạnh thực tế của mình nằm ở truyền thông (quay phim, chụp ảnh, dựng video) và tìm hiểu, cấu hình, vận hành dịch vụ.',
-  avatar: 'assets/avatar.svg',
+  avatar: 'assets/avatar.jpg',
   location: 'Việt Nam',
   status: 'Sẵn sàng trao đổi dự án & học hỏi',
 
@@ -72,7 +72,7 @@ export const PROFILE: ProfileData = {
     },
     {
       title: 'Truyền thông & Sáng tạo (Kỹ năng cá nhân)',
-      items: ['Chụp ảnh & Quay phim (Sony A7 II)', 'Dựng phim (DaVinci Resolve, CapCut)']
+      items: ['Chụp ảnh & Quay phim (Sony A7 II)', 'Dựng phim (CapCut)']
     }
   ],
 
@@ -139,9 +139,9 @@ export const PROFILE: ProfileData = {
       tech: ['Java', 'Paper API', 'ModelEngine', 'Maven/Gradle']
     },
     {
-      title: 'Photoshop-AI',
+      title: 'Photoshop-AI (Tạm ngưng)',
       description:
-        'Ứng dụng chỉnh sửa ảnh trên nền tảng web viết bằng TypeScript, tích hợp các công cụ xử lý ảnh và hỗ trợ AI.',
+        'Dự án tạm thời ngưng phát triển — ứng dụng chỉnh sửa ảnh trên nền tảng web viết bằng TypeScript, tích hợp công cụ xử lý ảnh và hỗ trợ AI.',
       tech: ['TypeScript', 'React', 'Web App'],
       repoUrl: 'https://github.com/andominh2202/Photoshop-AI'
     }
