@@ -6,11 +6,7 @@ export const GALLERY_SECTIONS: GallerySectionData[] = [
     title: 'Ảnh bản thân',
     subtitle: 'Khoảnh khắc cá nhân, đời thường và những tấm kỷ niệm đáng nhớ của Đỗ Minh An.',
     photos: [
-      { src: 'assets/gallery/web/personal/couple-01.jpg', alt: 'Kỷ niệm chụp đôi #1', caption: 'Kỷ niệm chụp đôi #1' },
-      { src: 'assets/gallery/web/personal/couple-02.jpg', alt: 'Kỷ niệm chụp đôi #2', caption: 'Kỷ niệm chụp đôi #2' },
-      { src: 'assets/gallery/web/personal/couple-03.jpg', alt: 'Kỷ niệm chụp đôi #3', caption: 'Kỷ niệm chụp đôi #3' },
-      { src: 'assets/gallery/web/personal/couple-04.jpg', alt: 'Kỷ niệm chụp đôi #4', caption: 'Kỷ niệm chụp đôi #4' },
-      { src: 'assets/gallery/web/personal/p-01.jpg', alt: 'Khoảnh khắc cá nhân #5', caption: 'Khoảnh khắc cá nhân #5' },
+      { src: 'assets/gallery/web/personal/p-01.jpg', alt: 'Khoảnh khắc cá nhân #1', caption: 'Khoảnh khắc cá nhân #1' },
       { src: 'assets/gallery/web/personal/p-02.jpg', alt: 'Khoảnh khắc cá nhân #6', caption: 'Khoảnh khắc cá nhân #6' },
       { src: 'assets/gallery/web/personal/', alt: 'Khoảnh khắc cá nhân #7', caption: 'Khoảnh khắc cá nhân #7' },
       { src: 'assets/gallery/web/personal/p-04.jpg', alt: 'Khoảnh khắc cá nhân #8', caption: 'Khoảnh khắc cá nhân #8' },
