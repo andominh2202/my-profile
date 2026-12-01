@@ -27,6 +27,19 @@ export const PROFILE: ProfileData = {
     playlistUrl: 'https://open.spotify.com/playlist/0MD6yrNQFFWtP85FWxtblF?si=5108c0f62fd9443f'
   },
 
+  novaVideos: [
+    {
+      title: 'NovaChillMC — Khoảnh khắc #1',
+      src: 'assets/videos/novachill-1.mp4',
+      poster: 'assets/gallery/web/novachill/nova-01.jpg'
+    },
+    {
+      title: 'NovaChillMC — Khoảnh khắc #2',
+      src: 'assets/videos/novachill-2.mp4',
+      poster: 'assets/gallery/web/novachill/nova-02.jpg'
+    }
+  ],
+
   socials: [
     { id: 'github', label: 'GitHub', handle: 'andominh2202', url: 'https://github.com/andominh2202' },
     { id: 'discord', label: 'Discord', handle: 'anwir0612', url: '' },

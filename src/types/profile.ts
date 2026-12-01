@@ -48,6 +48,12 @@ export interface GallerySectionData {
   photos: GalleryPhoto[];
 }
 
+export interface VideoClip {
+  title: string;
+  src: string;
+  poster?: string;
+}
+
 export interface ProfileData {
   name: string;
   nickname: string;
@@ -64,6 +70,7 @@ export interface ProfileData {
   spotify: {
     playlistUrl: string;
   };
+  novaVideos: VideoClip[];
   socials: SocialItem[];
   skillGroups: SkillGroup[];
   timeline: TimelineItem[];

@@ -1738,3 +1738,177 @@ ol {
     right: 10px;
   }
 }
+
+/* ==========================================================================
+   14. Home Video Showcase (NovaChillMC Looping Player)
+   ========================================================================== */
+.video-card {
+  gap: 14px;
+}
+
+.video-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.video-card__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.video-card__hint {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.video-card__controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.video-card__btn,
+.video-card__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-inner);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.video-card__btn {
+  width: 34px;
+}
+
+.video-card__pill {
+  padding: 0 12px;
+}
+
+.video-card__btn:hover,
+.video-card__pill:hover,
+.video-card__pill.is-active {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.video-card__frame {
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #070b12;
+  aspect-ratio: 16 / 9;
+}
+
+.video-card__player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   14. NovaChillMC Video Showcase
+   ========================================================================== */
+.video-card {
+  gap: 14px;
+}
+
+.video-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.video-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.video-card__title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.video-card__meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.video-card__controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.video-pill {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-inner);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.video-pill:hover,
+.video-pill.is-active {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.video-nav-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-inner);
+  color: var(--text-secondary);
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.video-nav-btn:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.video-card__frame {
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #070b12;
+  aspect-ratio: 16 / 9;
+}
+
+.video-card__player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #070b12;
+}
