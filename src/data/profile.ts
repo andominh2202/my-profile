@@ -1,4 +1,9 @@
 import type { ProfileData } from '../types/profile';
+import { GALLERY_SECTIONS } from './galleryData';
+
+function getPhotos(id: string, limit = 4) {
+  return GALLERY_SECTIONS.find((s) => s.id === id)?.photos.slice(0, limit) ?? [];
+}
 
 export const PROFILE: ProfileData = {
   name: 'Đỗ Minh An',
@@ -66,15 +71,7 @@ export const PROFILE: ProfileData = {
       type: 'Học vấn',
       description:
         'Sinh viên ngành Công nghệ thông tin (CNTT2 - K65). Đang theo học các kiến thức nền tảng về CNTT, phần mềm và cơ sở dữ liệu.',
-      photos: [
-        { src: 'assets/gallery/utc-flag.jpg', alt: 'Cờ Tổ quốc tung bay trên nóc tòa nhà biểu tượng UTC', caption: 'Biểu tượng UTC & Cờ Tổ quốc' },
-        { src: 'assets/gallery/utc-a2.jpg', alt: 'Tòa nhà A2 Đại học Giao thông Vận tải', caption: 'Tòa nhà A2 UTC' },
-        { src: 'assets/gallery/utc-a1.jpg', alt: 'Tòa nhà A1 Đại học Giao thông Vận tải', caption: 'Tòa nhà A1 UTC' },
-        { src: 'assets/gallery/utc-sign.jpg', alt: 'Biểu tượng chữ UTC giữa sân trường', caption: 'Sân trường & Chữ UTC' },
-        { src: 'assets/gallery/utc-monument.jpg', alt: 'Bức phù điêu truyền thống trước tòa A4 UTC', caption: 'Phù điêu truyền thống UTC' },
-        { src: 'assets/gallery/utc-hall.jpg', alt: 'Hội trường lớn Đại học Giao thông Vận tải', caption: 'Hội trường lớn UTC' },
-        { src: 'assets/gallery/utc-clock.jpg', alt: 'Tháp đồng hồ trong khuôn viên UTC', caption: 'Tháp đồng hồ UTC' }
-      ]
+      photos: getPhotos('utc', 7)
     },
     {
       id: 'media-team',
@@ -83,12 +80,7 @@ export const PROFILE: ProfileData = {
       type: 'Hoạt động',
       description:
         'Phụ trách quay phim, chụp ảnh, hậu kỳ video và lưu giữ những khoảnh khắc cá nhân khi tác nghiệp cùng Đội Truyền thông.',
-      photos: [
-        { src: 'assets/gallery/media-1.svg', alt: 'Ảnh cá nhân khi quay chụp cùng Đội Truyền thông', caption: 'Tác nghiệp quay chụp' },
-        { src: 'assets/gallery/media-2.svg', alt: 'Ảnh bản thân trong Đội Truyền thông', caption: 'Khoảnh khắc trong đội' },
-        { src: 'assets/gallery/media-3.svg', alt: 'Hậu kỳ video cùng Đội Truyền thông', caption: 'Hậu kỳ & Dựng phim' },
-        { src: 'assets/gallery/media-4.svg', alt: 'Kỷ niệm cá nhân tại Đội Truyền thông', caption: 'Kỷ niệm Đội Truyền thông' }
-      ]
+      photos: getPhotos('media-team', 4)
     },
     {
       id: 'volunteer-club',
@@ -97,12 +89,7 @@ export const PROFILE: ProfileData = {
       type: 'Hoạt động',
       description:
         'Tham gia các chiến dịch tình nguyện vì cộng đồng, hỗ trợ tổ chức và đồng hành cùng sinh viên UTC.',
-      photos: [
-        { src: 'assets/gallery/volunteer-1.svg', alt: 'Chiến dịch CLB Sinh viên Tình nguyện UTC', caption: 'Chiến dịch tình nguyện' },
-        { src: 'assets/gallery/volunteer-2.svg', alt: 'Hoạt động tiếp sức tại UTC', caption: 'Hoạt động tiếp sức' },
-        { src: 'assets/gallery/volunteer-3.svg', alt: 'Hoạt động cộng đồng CLB SVTN UTC', caption: 'Hoạt động cộng đồng' },
-        { src: 'assets/gallery/volunteer-4.svg', alt: 'Kỷ niệm cùng CLB Sinh viên Tình nguyện UTC', caption: 'Kỷ niệm CLB SVTN UTC' }
-      ]
+      photos: getPhotos('volunteer-club', 4)
     },
     {
       id: 'novachillmc',
@@ -111,86 +98,11 @@ export const PROFILE: ProfileData = {
       type: 'Vận hành',
       description:
         'Thuê hosting, tự cài đặt, cấu hình plugin và quản lý vận hành server cho cộng đồng người chơi.',
-      photos: [
-        { src: 'assets/gallery/novachill-1.svg', alt: 'Khu vực Spawn Server NovaChillMC', caption: 'Spawn & Hệ thống server' },
-        { src: 'assets/gallery/novachill-2.svg', alt: 'Cộng đồng người chơi NovaChillMC', caption: 'Hoạt động cộng đồng' },
-        { src: 'assets/gallery/novachill-3.svg', alt: 'Sự kiện trong server NovaChillMC', caption: 'Sự kiện cộng đồng' },
-        { src: 'assets/gallery/novachill-4.svg', alt: 'Cấu hình plugin NovaChillMC', caption: 'Cấu hình & Plugin' }
-      ]
+      photos: getPhotos('novachillmc', 3)
     }
   ],
 
-  gallerySections: [
-    {
-      id: 'personal',
-      title: 'Ảnh bản thân',
-      subtitle: 'Một vài khoảnh khắc cá nhân và đời thường của Đỗ Minh An (Nope0612).',
-      photos: [
-        { src: 'assets/gallery/self-1.svg', alt: 'Ảnh chân dung Đỗ Minh An', caption: 'Chân dung cá nhân' },
-        { src: 'assets/gallery/self-2.svg', alt: 'Khoảnh khắc đời thường Đỗ Minh An', caption: 'Đời thường' },
-        { src: 'assets/gallery/self-3.svg', alt: 'Đỗ Minh An cùng máy ảnh', caption: 'Góc quay chụp' },
-        { src: 'assets/gallery/self-4.svg', alt: 'Ảnh kỷ niệm cá nhân', caption: 'Kỷ niệm cá nhân' }
-      ]
-    },
-    {
-      id: 'study-corner',
-      title: 'Góc học tập',
-      subtitle: 'Không gian học tập, làm việc và dựng video hàng ngày.',
-      photos: [
-        { src: 'assets/gallery/study-1.svg', alt: 'Setup góc học tập và làm việc', caption: 'Setup bàn học tập' },
-        { src: 'assets/gallery/study-2.svg', alt: 'Laptop và màn hình làm việc', caption: 'Laptop & Màn hình' },
-        { src: 'assets/gallery/study-3.svg', alt: 'Góc học tập buổi tối', caption: 'Góc học tập buổi tối' },
-        { src: 'assets/gallery/study-4.svg', alt: 'Thiết bị và phụ kiện học tập', caption: 'Thiết bị & Phụ kiện' }
-      ]
-    },
-    {
-      id: 'utc',
-      title: 'Trường Đại học Giao thông Vận tải (UTC)',
-      subtitle: 'Khoảnh khắc học tập và khuôn viên trường từ cuối 2024 – hiện tại.',
-      photos: [
-        { src: 'assets/gallery/utc-flag.jpg', alt: 'Cờ Tổ quốc tung bay trên nóc tòa nhà biểu tượng UTC', caption: 'Biểu tượng UTC & Cờ Tổ quốc' },
-        { src: 'assets/gallery/utc-a2.jpg', alt: 'Tòa nhà A2 Đại học Giao thông Vận tải', caption: 'Tòa nhà A2 UTC' },
-        { src: 'assets/gallery/utc-a1.jpg', alt: 'Tòa nhà A1 Đại học Giao thông Vận tải', caption: 'Tòa nhà A1 UTC' },
-        { src: 'assets/gallery/utc-sign.jpg', alt: 'Biểu tượng chữ UTC giữa sân trường', caption: 'Sân trường & Chữ UTC' },
-        { src: 'assets/gallery/utc-monument.jpg', alt: 'Bức phù điêu truyền thống trước tòa A4 UTC', caption: 'Phù điêu truyền thống UTC' },
-        { src: 'assets/gallery/utc-hall.jpg', alt: 'Hội trường lớn Đại học Giao thông Vận tải', caption: 'Hội trường lớn UTC' },
-        { src: 'assets/gallery/utc-clock.jpg', alt: 'Tháp đồng hồ trong khuôn viên UTC', caption: 'Tháp đồng hồ UTC' }
-      ]
-    },
-    {
-      id: 'media-team',
-      title: 'Đội Truyền thông',
-      subtitle: 'Khoảnh khắc của bản thân khi quay phim, chụp ảnh và hoạt động cùng Đội Truyền thông.',
-      photos: [
-        { src: 'assets/gallery/media-1.svg', alt: 'Ảnh cá nhân khi quay chụp cùng Đội Truyền thông', caption: 'Tác nghiệp quay chụp' },
-        { src: 'assets/gallery/media-2.svg', alt: 'Ảnh bản thân trong Đội Truyền thông', caption: 'Khoảnh khắc trong đội' },
-        { src: 'assets/gallery/media-3.svg', alt: 'Hậu kỳ video cùng Đội Truyền thông', caption: 'Hậu kỳ & Dựng phim' },
-        { src: 'assets/gallery/media-4.svg', alt: 'Kỷ niệm cá nhân tại Đội Truyền thông', caption: 'Kỷ niệm Đội Truyền thông' }
-      ]
-    },
-    {
-      id: 'volunteer-club',
-      title: 'CLB Sinh viên Tình nguyện UTC',
-      subtitle: 'Khoảnh khắc đồng hành và các chiến dịch tình nguyện cùng CLB từ đầu 2026.',
-      photos: [
-        { src: 'assets/gallery/volunteer-1.svg', alt: 'Chiến dịch CLB Sinh viên Tình nguyện UTC', caption: 'Chiến dịch tình nguyện' },
-        { src: 'assets/gallery/volunteer-2.svg', alt: 'Hoạt động tiếp sức tại UTC', caption: 'Hoạt động tiếp sức' },
-        { src: 'assets/gallery/volunteer-3.svg', alt: 'Hoạt động cộng đồng CLB SVTN UTC', caption: 'Hoạt động cộng đồng' },
-        { src: 'assets/gallery/volunteer-4.svg', alt: 'Kỷ niệm cùng CLB Sinh viên Tình nguyện UTC', caption: 'Kỷ niệm CLB SVTN UTC' }
-      ]
-    },
-    {
-      id: 'novachillmc',
-      title: 'Quản trị & Vận hành Server Minecraft (NovaChillMC)',
-      subtitle: 'Ảnh lưu niệm quá trình vận hành, cấu hình plugin và cộng đồng NovaChillMC.',
-      photos: [
-        { src: 'assets/gallery/novachill-1.svg', alt: 'Khu vực Spawn Server NovaChillMC', caption: 'Spawn & Hệ thống server' },
-        { src: 'assets/gallery/novachill-2.svg', alt: 'Cộng đồng người chơi NovaChillMC', caption: 'Hoạt động cộng đồng' },
-        { src: 'assets/gallery/novachill-3.svg', alt: 'Sự kiện trong server NovaChillMC', caption: 'Sự kiện cộng đồng' },
-        { src: 'assets/gallery/novachill-4.svg', alt: 'Cấu hình plugin NovaChillMC', caption: 'Cấu hình & Plugin' }
-      ]
-    }
-  ],
+  gallerySections: GALLERY_SECTIONS,
 
   projects: [
     {

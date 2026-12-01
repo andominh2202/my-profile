@@ -2,3 +2,11 @@ node_modules/
 dist/
 .DS_Store
 Thumbs.db
+
+# Raw unoptimized gallery originals (keep lightweight web/ and anhUTC/ tracked)
+public/assets/gallery/media/
+public/assets/gallery/personal/
+public/assets/gallery/study/
+public/assets/gallery/volunteer/
+public/assets/gallery/novachill/
+public/assets/gallery/New folder/
