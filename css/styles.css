@@ -452,12 +452,6 @@ ol {
   color: var(--text-secondary);
 }
 
-.hero-bento__intro {
-  grid-column: span 2;
-  justify-content: space-between;
-  gap: 18px;
-}
-
 .hero-bento__top {
   display: flex;
   align-items: center;
@@ -1134,7 +1128,7 @@ ol {
 /* ==========================================================================
    10. Responsive
    ========================================================================== */
-@media (max-width: 960px) {
+@media (max-width: 840px) {
   .hero-bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
