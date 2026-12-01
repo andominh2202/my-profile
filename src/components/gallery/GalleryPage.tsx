@@ -1,5 +1,5 @@
-import { ArrowLeft, Camera, GraduationCap, HeartHandshake, Image as ImageIcon, Laptop, Maximize2, Server, User } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowLeft, Camera, ChevronLeft, ChevronRight, GraduationCap, HeartHandshake, Image as ImageIcon, Laptop, Maximize2, Server, User, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import type { GallerySectionData } from '../../types/profile';
 import { onBentoPointerMove } from '../../utils/spotlight';
 
@@ -84,8 +84,42 @@ function AlbumScrollCard({ sec, onExpand }: { sec: GallerySectionData; onExpand:
 
 export function GalleryPage({ sections, initialFilter = 'all', onBack }: GalleryPageProps) {
   const [filter, setFilter] = useState(initialFilter);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const visibleSections = filter === 'all' ? sections : sections.filter((s) => s.id === filter);
   const isSingle = visibleSections.length === 1;
+  const activeSection = isSingle ? visibleSections[0] : null;
+  const activePhotos = activeSection?.photos ?? [];
+
+  useEffect(() => {
+    setLightboxIndex(null);
+  }, [filter]);
+
+  useEffect(() => {
+    if (lightboxIndex === null || !activePhotos.length) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        setLightboxIndex(null);
+      } else if (ev.key === 'ArrowRight') {
+        ev.preventDefault();
+        setLightboxIndex((i) => (i === null ? null : (i + 1) % activePhotos.length));
+      } else if (ev.key === 'ArrowLeft') {
+        ev.preventDefault();
+        setLightboxIndex((i) => (i === null ? null : (i - 1 + activePhotos.length) % activePhotos.length));
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [lightboxIndex, activePhotos.length]);
+
+  const currentPhoto = lightboxIndex !== null ? activePhotos[lightboxIndex] : null;
 
   return (
     <div className="gallery-page">
@@ -128,42 +162,120 @@ export function GalleryPage({ sections, initialFilter = 'all', onBack }: Gallery
       </div>
 
       <div className={`gallery-sections${isSingle ? ' gallery-sections--single' : ''}`}>
-        {isSingle ? (
-          visibleSections.map((sec) => (
-            <section key={sec.id} id={`gallery-${sec.id}`} className="bento-card gallery-album" aria-labelledby={`gallery-title-${sec.id}`} onPointerMove={onBentoPointerMove}>
-              <header className="gallery-album__head">
-                <div className="section__head">
-                  <span className="section__icon" aria-hidden="true">
-                    {getSectionIcon(sec.id)}
-                  </span>
-                  <div>
-                    <h2 id={`gallery-title-${sec.id}`} className="gallery-album__title">{sec.title}</h2>
-                    <p className="gallery-section__sub">{sec.subtitle}</p>
-                  </div>
+        {isSingle && activeSection ? (
+          <section
+            key={activeSection.id}
+            id={`gallery-${activeSection.id}`}
+            className="bento-card gallery-album"
+            aria-labelledby={`gallery-title-${activeSection.id}`}
+            onPointerMove={onBentoPointerMove}
+          >
+            <header className="gallery-album__head">
+              <div className="section__head">
+                <span className="section__icon" aria-hidden="true">
+                  {getSectionIcon(activeSection.id)}
+                </span>
+                <div>
+                  <h2 id={`gallery-title-${activeSection.id}`} className="gallery-album__title">{activeSection.title}</h2>
+                  <p className="gallery-section__sub">{activeSection.subtitle}</p>
                 </div>
-                <button type="button" className="btn btn--secondary" onClick={() => setFilter('all')}>
-                  <span>Tất cả album</span>
-                </button>
-              </header>
-
-              <div className="gallery-grid">
-                {sec.photos.map((photo, idx) => (
-                  <figure key={photo.src} className="gallery-card">
-                    <div className="gallery-card__media">
-                      <img src={photo.src} alt={photo.alt} loading="lazy" width={800} height={450} />
-                    </div>
-                    <figcaption className="gallery-card__caption">{formatCaption(photo.caption, idx)}</figcaption>
-                  </figure>
-                ))}
               </div>
-            </section>
-          ))
+              <button type="button" className="btn btn--secondary" onClick={() => setFilter('all')}>
+                <span>Tất cả album</span>
+              </button>
+            </header>
+
+            <div className="gallery-grid">
+              {activeSection.photos.map((photo, idx) => (
+                <figure
+                  key={photo.src}
+                  className="gallery-card gallery-card--clickable"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Phóng to ảnh: ${formatCaption(photo.caption, idx)}`}
+                  onClick={() => setLightboxIndex(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setLightboxIndex(idx);
+                    }
+                  }}
+                >
+                  <div className="gallery-card__media">
+                    <img src={photo.src} alt={photo.alt} loading="lazy" width={800} height={450} />
+                  </div>
+                  <figcaption className="gallery-card__caption">{formatCaption(photo.caption, idx)}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
         ) : (
           visibleSections.map((sec) => (
             <AlbumScrollCard key={sec.id} sec={sec} onExpand={() => setFilter(sec.id)} />
           ))
         )}
       </div>
+
+      {currentPhoto && lightboxIndex !== null && (
+        <div
+          className="gallery-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={formatCaption(currentPhoto.caption, lightboxIndex)}
+          onClick={() => setLightboxIndex(null)}
+        >
+          <button
+            type="button"
+            className="gallery-lightbox__close"
+            onClick={() => setLightboxIndex(null)}
+            aria-label="Đóng xem ảnh phóng to"
+          >
+            <X size={20} />
+          </button>
+
+          {activePhotos.length > 1 && (
+            <button
+              type="button"
+              className="gallery-lightbox__nav gallery-lightbox__nav--prev"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightboxIndex((lightboxIndex - 1 + activePhotos.length) % activePhotos.length);
+              }}
+              aria-label="Ảnh trước"
+            >
+              <ChevronLeft size={24} />
+            </button>
+          )}
+
+          <figure className="gallery-lightbox__content" onClick={(e) => e.stopPropagation()}>
+            <img
+              className="gallery-lightbox__img"
+              src={currentPhoto.src}
+              alt={currentPhoto.alt}
+            />
+            <figcaption className="gallery-lightbox__caption">
+              <span>{formatCaption(currentPhoto.caption, lightboxIndex)}</span>
+              <span className="gallery-lightbox__counter">
+                {lightboxIndex + 1} / {activePhotos.length}
+              </span>
+            </figcaption>
+          </figure>
+
+          {activePhotos.length > 1 && (
+            <button
+              type="button"
+              className="gallery-lightbox__nav gallery-lightbox__nav--next"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightboxIndex((lightboxIndex + 1) % activePhotos.length);
+              }}
+              aria-label="Ảnh tiếp theo"
+            >
+              <ChevronRight size={24} />
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }
