@@ -28,6 +28,10 @@ const TAB_LABELS: Record<string, string> = {
   novachillmc: 'NovaChillMC'
 };
 
+function formatCaption(caption: string, index: number): string {
+  return caption.replace(/#\d+$/, `#${index + 1}`);
+}
+
 function AlbumScrollCard({ sec, onExpand }: { sec: GallerySectionData; onExpand: () => void }) {
   return (
     <section
@@ -53,7 +57,7 @@ function AlbumScrollCard({ sec, onExpand }: { sec: GallerySectionData; onExpand:
         role="region"
         aria-label={`Danh sách ảnh cuộn dọc: ${sec.title}`}
       >
-        {sec.photos.map((photo) => (
+        {sec.photos.map((photo, idx) => (
           <figure
             key={photo.src}
             className="gallery-card gallery-card--clickable"
@@ -62,7 +66,7 @@ function AlbumScrollCard({ sec, onExpand }: { sec: GallerySectionData; onExpand:
             <div className="gallery-card__media">
               <img src={photo.src} alt={photo.alt} loading="lazy" width={800} height={450} />
             </div>
-            <figcaption className="gallery-card__caption">{photo.caption}</figcaption>
+            <figcaption className="gallery-card__caption">{formatCaption(photo.caption, idx)}</figcaption>
           </figure>
         ))}
       </div>
@@ -143,12 +147,12 @@ export function GalleryPage({ sections, initialFilter = 'all', onBack }: Gallery
               </header>
 
               <div className="gallery-grid">
-                {sec.photos.map((photo) => (
+                {sec.photos.map((photo, idx) => (
                   <figure key={photo.src} className="gallery-card">
                     <div className="gallery-card__media">
                       <img src={photo.src} alt={photo.alt} loading="lazy" width={800} height={450} />
                     </div>
-                    <figcaption className="gallery-card__caption">{photo.caption}</figcaption>
+                    <figcaption className="gallery-card__caption">{formatCaption(photo.caption, idx)}</figcaption>
                   </figure>
                 ))}
               </div>
