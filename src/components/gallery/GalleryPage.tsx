@@ -72,22 +72,22 @@ export function GalleryPage({ sections, initialFilter = 'all', onBack }: Gallery
         </div>
       </div>
 
-      <div className="gallery-sections">
+      <div className={`gallery-sections${visibleSections.length === 1 ? ' gallery-sections--single' : ''}`}>
         {visibleSections.map((sec) => (
-          <section key={sec.id} id={`gallery-${sec.id}`} className="section" aria-labelledby={`gallery-title-${sec.id}`}>
+          <section key={sec.id} id={`gallery-${sec.id}`} className="bento-card gallery-album" aria-labelledby={`gallery-title-${sec.id}`} onPointerMove={onBentoPointerMove}>
             <header className="section__head">
               <span className="section__icon" aria-hidden="true">
                 {getSectionIcon(sec.id)}
               </span>
               <div>
-                <h2 id={`gallery-title-${sec.id}`} className="section__title">{sec.title}</h2>
+                <h2 id={`gallery-title-${sec.id}`} className="gallery-album__title">{sec.title}</h2>
                 <p className="gallery-section__sub">{sec.subtitle}</p>
               </div>
             </header>
 
             <div className="gallery-grid">
               {sec.photos.map((photo) => (
-                <figure key={photo.src} className="bento-card gallery-card" onPointerMove={onBentoPointerMove}>
+                <figure key={photo.src} className="gallery-card">
                   <div className="gallery-card__media">
                     <img src={photo.src} alt={photo.alt} loading="lazy" width={800} height={450} />
                   </div>
