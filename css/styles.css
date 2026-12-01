@@ -380,9 +380,57 @@ ol {
 .hero-bento {
   scroll-margin-top: calc(var(--nav-height) + 24px);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.25fr) minmax(0, 0.95fr);
   gap: var(--bento-gap);
   align-items: stretch;
+}
+
+.hero-bento__intro {
+  grid-column: span 1;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero-bento__video {
+  grid-column: span 1;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hero-video__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hero-video__controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-video__frame {
+  flex: 1;
+  min-height: 150px;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #070b12;
+}
+
+.hero-video__player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-video__foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .hero__meta-row {

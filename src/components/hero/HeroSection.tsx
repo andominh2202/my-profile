@@ -1,4 +1,5 @@
-import { ArrowRight, Check, Copy, MapPin } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Copy, MapPin } from 'lucide-react';
 import type { ProfileData } from '../../types/profile';
 import { safeUrl } from '../../utils/clipboard';
 import { onBentoPointerMove } from '../../utils/spotlight';
@@ -12,6 +13,13 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ profile, copiedKey, onCopy, onNavigate }: HeroSectionProps) {
+  const [videoIdx, setVideoIdx] = useState(0);
+  const videos = profile.novaVideos;
+  const currentVideo = videos[videoIdx];
+
+  const prevVideo = () => setVideoIdx((i) => (i - 1 + videos.length) % videos.length);
+  const nextVideo = () => setVideoIdx((i) => (i + 1) % videos.length);
+
   return (
     <section id="top" className="hero-bento" aria-labelledby="hero-name" tabIndex={-1}>
       <article className="bento-card hero-bento__intro" onPointerMove={onBentoPointerMove}>
@@ -68,6 +76,60 @@ export function HeroSection({ profile, copiedKey, onCopy, onNavigate }: HeroSect
           </a>
         </div>
       </article>
+
+      {currentVideo && (
+        <article className="bento-card hero-bento__video" onPointerMove={onBentoPointerMove}>
+          <div className="hero-video__head">
+            <span className="bento-label">NovaChillMC · {videoIdx + 1}/{videos.length}</span>
+            <div className="hero-video__controls">
+              <button
+                type="button"
+                className="video-nav-btn"
+                onClick={prevVideo}
+                aria-label="Video trước"
+              >
+                <ChevronLeft size={15} />
+              </button>
+              <button
+                type="button"
+                className="video-nav-btn"
+                onClick={nextVideo}
+                aria-label="Chuyển video tiếp theo"
+              >
+                <ChevronRight size={15} />
+              </button>
+            </div>
+          </div>
+
+          <div className="hero-video__frame">
+            <video
+              key={currentVideo.src}
+              className="hero-video__player"
+              src={currentVideo.src}
+              poster={currentVideo.poster}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+            />
+          </div>
+
+          <div className="hero-video__foot">
+            {videos.map((v, i) => (
+              <button
+                key={v.src}
+                type="button"
+                className={`video-pill${i === videoIdx ? ' is-active' : ''}`}
+                onClick={() => setVideoIdx(i)}
+                aria-pressed={i === videoIdx}
+              >
+                Clip {i + 1}
+              </button>
+            ))}
+          </div>
+        </article>
+      )}
 
       <article className="bento-card hero-bento__links" onPointerMove={onBentoPointerMove}>
         <span className="bento-label">Liên kết nhanh</span>

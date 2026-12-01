@@ -7,7 +7,6 @@ import { AboutSection } from '../components/profile/AboutSection';
 import { SkillsSection } from '../components/profile/SkillsSection';
 import { ProjectsSection } from '../components/projects/ProjectsSection';
 import { TimelineSection } from '../components/profile/TimelineSection';
-import { NovaVideoSection } from '../components/video/NovaVideoSection';
 import { MusicSection } from '../components/music/MusicSection';
 import { ConnectSection } from '../components/contact/ConnectSection';
 import { GalleryPage } from '../components/gallery/GalleryPage';
@@ -150,7 +149,6 @@ export function App() {
             <SkillsSection groups={PROFILE.skillGroups} />
             <ProjectsSection projects={validProjects} />
             <TimelineSection items={PROFILE.timeline} onOpenGallery={openGallery} />
-            <NovaVideoSection videos={PROFILE.novaVideos} />
             <MusicSection playlistUrl={PROFILE.spotify.playlistUrl} />
             <ConnectSection
               profile={PROFILE}
