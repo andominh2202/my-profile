@@ -62,7 +62,8 @@ h2,
 h3,
 p,
 ul,
-ol {
+ol,
+figure {
   margin: 0;
 }
 
@@ -1380,10 +1381,11 @@ ol {
 }
 
 .gallery-card {
+  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 8px;
+  padding: 6px;
   min-width: 0;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
@@ -1392,26 +1394,32 @@ ol {
 
 .gallery-card__media {
   width: 100%;
-  border-radius: var(--radius-md);
+  border-radius: 7px;
   overflow: hidden;
   border: 1px solid var(--border);
   aspect-ratio: 4 / 3;
   background: #070b12;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .gallery-card__media img {
-  width: 100%;
-  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
   object-fit: contain;
 }
 
 .gallery-card__caption {
-  font-size: 0.78rem;
-  line-height: 1.35;
+  font-size: 0.76rem;
+  line-height: 1.3;
   font-weight: 500;
   color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 @media (hover: none) {
