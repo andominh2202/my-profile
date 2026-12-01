@@ -133,6 +133,17 @@ export const PROFILE: ProfileData = {
       ]
     },
     {
+      id: 'study-corner',
+      title: 'Góc học tập',
+      subtitle: 'Không gian học tập, làm việc và dựng video hàng ngày.',
+      photos: [
+        { src: 'assets/gallery/study-1.svg', alt: 'Setup góc học tập và làm việc', caption: 'Setup bàn học tập' },
+        { src: 'assets/gallery/study-2.svg', alt: 'Laptop và màn hình làm việc', caption: 'Laptop & Màn hình' },
+        { src: 'assets/gallery/study-3.svg', alt: 'Góc học tập buổi tối', caption: 'Góc học tập buổi tối' },
+        { src: 'assets/gallery/study-4.svg', alt: 'Thiết bị và phụ kiện học tập', caption: 'Thiết bị & Phụ kiện' }
+      ]
+    },
+    {
       id: 'utc',
       title: 'Trường Đại học Giao thông Vận tải (UTC)',
       subtitle: 'Khoảnh khắc học tập và khuôn viên trường từ cuối 2024 – hiện tại.',
