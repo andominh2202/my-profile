@@ -165,7 +165,7 @@ export function App() {
         onBackToTop={() => scrollToSection('top')}
       />
 
-      <SpotifyMiniPlayer />
+      <SpotifyMiniPlayer playlistUrl={PROFILE.spotify.playlistUrl} />
 
       <Toast message={toastMsg} />
     </>
