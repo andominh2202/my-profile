@@ -122,6 +122,17 @@ export const PROFILE: ProfileData = {
 
   gallerySections: [
     {
+      id: 'personal',
+      title: 'Ảnh bản thân',
+      subtitle: 'Một vài khoảnh khắc cá nhân và đời thường của Đỗ Minh An (Nope0612).',
+      photos: [
+        { src: 'assets/gallery/self-1.svg', alt: 'Ảnh chân dung Đỗ Minh An', caption: 'Chân dung cá nhân' },
+        { src: 'assets/gallery/self-2.svg', alt: 'Khoảnh khắc đời thường Đỗ Minh An', caption: 'Đời thường' },
+        { src: 'assets/gallery/self-3.svg', alt: 'Đỗ Minh An cùng máy ảnh', caption: 'Góc quay chụp' },
+        { src: 'assets/gallery/self-4.svg', alt: 'Ảnh kỷ niệm cá nhân', caption: 'Kỷ niệm cá nhân' }
+      ]
+    },
+    {
       id: 'utc',
       title: 'Trường Đại học Giao thông Vận tải (UTC)',
       subtitle: 'Khoảnh khắc học tập và khuôn viên trường từ cuối 2024 – hiện tại.',
